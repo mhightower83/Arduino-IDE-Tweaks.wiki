@@ -15,8 +15,8 @@ Create an `include` directory inside your **Sketchbook** directory.  Place the f
 
 Add [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/platform.local.txt) to where ever the `platform.txt` file is located on your installation.
 
-Examples location would be in: `C:\Users\YourUserId\AppData\Local\Arduino15\packages\esp8266\hardware\esp8266\2.3.0` or 
-`/local/YourUserId/.arduino15/packages/esp8266/hardware/esp8266/2.3.0`
+Examples location would be in: `C:\Users\**YourUserId**\AppData\Local\Arduino15\packages\esp8266\hardware\esp8266\2.3.0` or 
+`/local/**YourUserId**/.arduino15/packages/esp8266/hardware/esp8266/2.3.0`
 
 `platform.local.txt` part in this, is adding forms of "-include .../...global.h" to the compile flags so the new includes are always accessed. As well as other steps to further support this. You can find additional information on the workings of `platform.local.txt` [here](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification).
 
