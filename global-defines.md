@@ -22,3 +22,5 @@ Examples location would be in: `C:\Users\YourUserId\AppData\Local\Arduino15\pack
 
 You will need to make changes to `platform.local.txt`. The minimal will be, to replace `YourUserId` with a value appropriate for your installation. Such that, `custom.globalh.path` will point to your Arduino/include directory.
 If you are not using default file locations, make other updates as need.
+
+A note to Windows users, GIT needs to have been installed. A few GNU commands are used from that product.
