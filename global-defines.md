@@ -1,4 +1,4 @@
-I needed a convenient way to set build defines for a project.
+# I needed a convenient way to set build defines for a project.
 
 This is one solution. It requires requires two .h files. `ide_global.h` file,
 common for all sketches. And an optional second file, `global.h`, in the sketch's
