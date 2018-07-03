@@ -1,4 +1,4 @@
-# Notes On Some Useful Tweaks
+# Arduino IDE and ESP8266 - tweaks and more
 
 Information on `board.local.txt` and `platform.local.txt` found [here](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification).
 
