@@ -4,6 +4,8 @@ Information on `board.local.txt` and `platform.local.txt` found [here](https://g
 
 Information on optimization found [here](http://www.instructables.com/id/Arduino-IDE-16x-compiler-optimisations-faster-code/)
 
+Arduino ESP8266 [core documentation](https://arduino-esp8266.readthedocs.io/en/latest/index.html)
+
 Need to do a closer read on this one: [A Beginner's Guide to the ESP8266](https://tttapa.github.io/ESP8266/Chap01%20-%20ESP8266.html)
 
 Look here for info on creating/managing libraries as well as other useful details for the Arduino-IDE: [Arduino Wiki](https://github.com/arduino/Arduino/wiki)
