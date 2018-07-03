@@ -1,5 +1,8 @@
 # Arduino IDE and ESP8266 - tweaks and more
 
+Global Sketch Specific Defines - [global defines](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines)
+
+# Links to Some Useful Information
 Information on `board.local.txt` and `platform.local.txt` found [here](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification).
 
 Information on optimization found [here](http://www.instructables.com/id/Arduino-IDE-16x-compiler-optimisations-faster-code/)
