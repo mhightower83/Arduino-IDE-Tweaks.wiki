@@ -2,7 +2,7 @@
 
 The current Arduino IDE allows for customizing `boards.txt` and `platform.txt` by adding files `boards.local.txt` and `platform.local.txt`, respecfully, to the same directory. This allows you to supplement them, w/o editing the files  `boards.txt` and `platform.txt` directly.
 
-Examples of those files are in this repository.  These files add new menu items and board types. ESPurna is added as a board type with multiple board models. This gives a more build control, when using the [ESPurna project](https://github.com/xoseperez/espurna/wiki), under the Arduino IDE environment. These files should be edited to suit your build needs.
+Examples of those files are in this repository.  These files add new menu items and board types. ESPurna is added as a board type with multiple board models. This gives a more build control, when using the [ESPurna project](https://github.com/xoseperez/espurna/wiki), under the Arduino IDE. These files should be edited to suit your build needs.
 
 These files are usually located somewhere close to:
   * `~YourUserId/.arduino15}/packages/esp8266/hardware/esp8266/2.4.1` or 
