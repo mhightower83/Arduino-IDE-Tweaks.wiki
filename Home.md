@@ -2,7 +2,7 @@
 
 Global Sketch Specific Defines - [global defines](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines)
 
-Adds ESPurna as a board type with multiple board models. This gives a little more build control, under the Arduino IDE environment - [ESPurna Build Aids](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/ESPurna-Build-Aids)
+Adds ESPurna as a board type with multiple board models. This gives a little more build control, when using the [ESPurna project](https://github.com/xoseperez/espurna/wiki), under the Arduino IDE - [ESPurna Build Aids](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/ESPurna-Build-Aids)
 
 # Links to Some Useful Information
 Information on `board.local.txt` and `platform.local.txt` found [here](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification).
