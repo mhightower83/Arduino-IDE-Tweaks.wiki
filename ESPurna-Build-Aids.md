@@ -14,7 +14,40 @@ Summary of files and possible locations:
   * `~YourUserId/.arduino15/packages/esp8266/hardware/esp8266/2.3.0/`[`boards.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/2.3.0/`[`boards.local.txt) (2.3.0 is different)
   * `~YourUserId/.arduino15/packages/esp8266/hardware/esp8266/2.4.1/variants/sonoff/`[`pins_arduino.h`](https://github.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/variants/sonoff/pins_arduino.h)
 
-File `platform.local.txt` also incorporates global defines. (see [global defines page for details](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines)). Add these files to the directory `include`, created under your Sketchbook directory. Similar to this:
+File `platform.local.txt` also incorporates global defines. (see [global defines page for details](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines)). Do the following to finish support of global defines.
+
+Under your **Sketchbook** directory, create a folder `include`. To that directory create/add the files [`ide_global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/ide_global.h) and 
+[`global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/global.h).
+
+File `ide_global.h`
+```
+
+#ifndef IDE_GLOBAL_H
+#define IDE_GLOBAL_H
+/*
+ * This file lives at ~YourUserId/Arduino/include/ide_global.h
+ * Defines placed here are made available to all sketches and modules built.
+ *
+ * Use with Caution.
+ *
+ */
+
+#endif
+```
+File `global.h`
+```
+#pragma once
+
+/** 
+ * The following is true, when this file is placed in a sketch's directory:
+ *
+ * Defines placed in this sketch's global.h file are unique to this sketch's build. 
+ * And will be used by all library and core modules for that build. 
+ */
+
+```
+
+Your resulting directory structure will look something like this:
   * `~YourUserId/Arduino/include/`[`ide_global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/ide_global.h)
   * `~YourUserId/Arduino/include/`[`global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/global.h)
 
