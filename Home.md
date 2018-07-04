@@ -4,6 +4,8 @@ Global Sketch Specific Defines - [global defines](https://github.com/mhightower8
 
 Adds ESPurna as a board type with multiple board models. This gives a little more build control, when using the [ESPurna project](https://github.com/xoseperez/espurna/wiki), under the Arduino IDE - [ESPurna Build Aids](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/ESPurna-Build-Aids)
 
+Generate MAP or MAP Summary information of your build. In particular get the size of section `.text` (iram) - [ELF map](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/ELF-map)
+
 # Links to Some Useful Information
 Information on `board.local.txt` and `platform.local.txt` found [here](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification).
 
