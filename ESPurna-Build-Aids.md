@@ -16,12 +16,12 @@ Summary of files and possible locations:
 
 File `platform.local.txt` also incorporates global defines. (see [global defines page for details](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines)). Do the following to finish support of global defines.
 
-Under your **Sketchbook** directory, create a folder `include`. To that directory create/add the files [`ide_global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/ide_global.h) and 
-[`global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/global.h).
+Inside your Arduino **Sketchbook** folder, create a folder named `include`. 
+Inside the include folder add or create the files `ide_global.h` and `global.h`.
 
-File `ide_global.h`
+
+File contents for: [`ide_global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/ide_global.h)
 ```
-
 #ifndef IDE_GLOBAL_H
 #define IDE_GLOBAL_H
 /*
@@ -34,7 +34,7 @@ File `ide_global.h`
 
 #endif
 ```
-File `global.h`
+File contents for: [`global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/global.h)
 ```
 #pragma once
 
@@ -48,6 +48,7 @@ File `global.h`
 ```
 
 Your resulting directory structure will look something like this:
-  * `~YourUserId/Arduino/include/`[`ide_global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/ide_global.h)
-  * `~YourUserId/Arduino/include/`[`global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/global.h)
+  * `~YourUserId/Arduino/include/ide_global.h`
+  * `~YourUserId/Arduino/include/global.h`
 
+This copy of `global.h` is a default or template. You do not want to make changes to it. It should be left empty. It is used during the build process, when your sketch doesn't have one. To create global defines for your Sketch, you create a global.h file in your Sketch's directory and add defines to it.
