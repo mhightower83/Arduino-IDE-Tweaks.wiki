@@ -14,7 +14,7 @@ Summary of files and possible locations:
   * `~YourUserId/.arduino15/packages/esp8266/hardware/esp8266/2.3.0/`[`boards.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/2.3.0/`[`boards.local.txt) (2.3.0 is different)
   * `~YourUserId/.arduino15/packages/esp8266/hardware/esp8266/2.4.1/variants/sonoff/`[`pins_arduino.h`](https://github.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/variants/sonoff/pins_arduino.h)
 
-File `platform.local.txt` also incorporates global defines. (see [global defines page for details](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines)). Add these files to the directory `include` created under your Sketchbook directory. Similar to this:
+File `platform.local.txt` also incorporates global defines. (see [global defines page for details](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines)). Add these files to the directory `include`, created under your Sketchbook directory. Similar to this:
   * `~YourUserId/Arduino/include/`[`ide_global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/ide_global.h)
   * `~YourUserId/Arduino/include/`[`global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/global.h)
 
