@@ -28,7 +28,7 @@ File contents for: [`ide_global.h`](https://raw.githubusercontent.com/mhightower
 ```
 #ifndef IDE_GLOBAL_H
 #define IDE_GLOBAL_H
-/*
+/**
  * This file lives at ~YourUserId/Arduino/include/ide_global.h
  * Defines placed here are made available to all sketches and modules built.
  *
@@ -41,7 +41,6 @@ File contents for: [`ide_global.h`](https://raw.githubusercontent.com/mhightower
 File contents for: [`global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/global.h)
 ```
 #pragma once
-
 /** 
  * The following is true, when this file is placed in a sketch's directory:
  *
@@ -56,3 +55,5 @@ Your resulting directory structure will look something like this:
   * `~YourUserId/Arduino/include/global.h`
 
 This copy of `global.h` is a default or template. You do not want to make changes to it. It should be left empty. It is used during the build process, when your sketch doesn't have one. To create global defines for your Sketch, you create a global.h file in your Sketch's directory and add defines to it.
+
+For information on what you can do with `boards.txt`, `boards.local.txt`, `platform.txt`, and `platform.local.txt` see the [Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification).
