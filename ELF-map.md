@@ -7,7 +7,7 @@ Find the line that looks like this: **Show verbose output during: [] compilation
 
 Place a check mark in the box in front of **compilation**
 
-Adding these lines to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt):
+Add these lines to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt):
 ```
 
 tools.elfsum.cmd=xtensa-lx106-elf-objdump
@@ -17,7 +17,7 @@ recipe.hooks.linking.postlink.1.pattern="{tools.elfsum.path}{tools.elfsum.cmd}" 
 
 ```
 # Generate .MAP File
-Adding this line to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt) will get you a map file in the build directory:
+Add this line to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt) will get you a map file in the build directory:
 ```
 
 compiler.c.elf.extra_flags=-Wl,-Map,{build.path}/{build.project_name}.map
