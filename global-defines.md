@@ -2,9 +2,7 @@
 
 I needed a method to apply sketch specific defines to all library and core modules built.
 
-This is one solution. It requires requires two .h files. `ide_global.h` file,
-common for all sketches. And an optional second file, `global.h`, in the sketch's
-directory. Defines, placed in these files, are made available to all modules
+This is one solution. It requires requires two .h files. File `ide_global.h` will be common to all sketches. And an optional second file, `global.h`, in the sketch's directory. Defines, placed in these files, are made available to all modules
 built, during the build process. Defines placed in a sketch's
 `global.h` file are unique to that sketch's build. And will be used by all library and core
 modules for that build.
