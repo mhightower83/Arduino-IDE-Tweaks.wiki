@@ -1,6 +1,6 @@
 # Global Sketch Specific Defines
 
-I needed a method to apply sketch specific defines to all library and core modules built.
+I needed a method to apply sketch specific defines to all library and core module builds.
 
 This is one solution. It requires requires two .h files. File `ide_global.h` will be common to all sketches. And an optional second file, `global.h`, in the sketch's directory. Defines, placed in these files, are made available to all modules
 built, during the build process. Defines placed in a sketch's
@@ -49,15 +49,15 @@ Your resulting directory structure will look something like this:
 
 This copy of `global.h` is a default or template. You do not want to make changes to it. It should be left empty. It is used during the build process, when your sketch doesn't have one. To create global defines for your Sketch, you create a global.h file in your Sketch's directory and add defines to it.
 
-Last, you need to find the right folder for `platform.local.txt`. It is the same folder that holds `platform.txt` file for the hardware platform you are interested in. Note, with the 3rd party board support for the ESP8266 installed, there is more than one present on your disk drive. We are interested in the one that supports the ESP8266.
+Last, you need to find the right folder for `platform.local.txt`. It is the same folder that holds `platform.txt` file for the hardware platform you are interested in. Note, with the 3rd party board support for like the ESP8266 installed, there is more than one present on your disk drive. For this example we are interested in the one that supports the ESP8266.
 
 Example locations would be in: 
  * `C:\Users\**YourUserId**\AppData\Local\Arduino15\packages\esp8266\hardware\esp8266\2.4.1` or 
  * `/local/**YourUserId**/.arduino15/packages/esp8266/hardware/esp8266/2.4.1`
 
-`platform.local.txt` part in this, is adding forms of `-include .../...global.h` to the compile flags so the new includes are always accessed. As well as other steps to further support this. You can find additional information on the workings of `platform.local.txt` [here](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification).
+`platform.local.txt` part in this, is adding forms of `-include .../...global.h` to the compile flags so the new includes are always accessed. As well as other steps to further support this. You can find general details on `platform.local.txt` [here](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification).
 
-You will need to make changes to `platform.local.txt`. The minimal will be, to replace `**YourUserId**` with a value appropriate for your installation. Such that, `custom.globalh.path` will point to the `include` folder you created in your Arduino **Sketchbook** folder.
+You will need to make changes to `platform.local.txt`. The minimal will be, to replace `**YourUserId**` with a value appropriate for your installation. Such that `custom.globalh.path` will point to the `include` folder, that you created in your Arduino **Sketchbook** folder.
 If you are not using default file locations, make other updates as need.
 
 A note to Windows users, GIT needs to have been installed. A few GNU commands are used from that product.
