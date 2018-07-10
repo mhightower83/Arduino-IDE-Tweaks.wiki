@@ -1,6 +1,6 @@
 # Arduino IDE and ESP8266 - tweaks and more
 
-Some ESP8266 centric tweaks for the Arduino IDE setup, that I find useful. These in preciple should have applications with other 3rd Party Board Manager selections.
+Some ESP8266 centric tweaks for the Arduino IDE setup, that I find useful. These methods in principle should have applications with other 3rd Party Board Manager selections.
 
 Global Sketch Specific Defines - [global defines](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines)
 
