@@ -1,15 +1,9 @@
 # .ELF File Summary
-To get a summary report of some interesting sections of the .elf file, such as `.text` (iram), `.irom0.text`, `.data`, `.bss`, and `.rodata`.
-
-Bring up **File->Preferences** dialog box.
-
-Find the line that looks like this: **Show verbose output during: [] compilation [] upload**
-
-Place a check mark in the box in front of **compilation**
+To get a summary report of some interesting sections of the .elf file, such as `.text` (iram), `.irom0.text`, `.data`, `.bss`, and `.rodata`. You need to add a few lines to the file `platform.local.txt` in the Arduino IDE hardware platform folder. To find this folder see 
+[Finding Platform Folder](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/Finding-Platform-Folder)
 
 Add these lines to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt):
 ```
-
 tools.elfsum.cmd=xtensa-lx106-elf-objdump
 tools.elfsum.path.linux={runtime.tools.xtensa-lx106-elf-gcc.path}/bin/
 tools.elfsum.path.windows={runtime.tools.xtensa-lx106-elf-gcc.path}\bin\
@@ -18,10 +12,22 @@ recipe.hooks.linking.postlink.01.pattern.linux="{tools.elfsum.path}{tools.elfsum
 recipe.hooks.linking.postlink.01.pattern.windows="{tools.elfsum.path}{tools.elfsum.cmd}" {tools.elfsum.flags} {tools.elfsum.extra_flags} "{build.path}\{build.project_name}.elf"
 
 ```
-# Generate .MAP File
-Add this line to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt) will get you a map file in the build directory:
-```
 
+
+To use this, you have to have verbose output turned on.
+For this do the following:
+* Set *preferences* for a verbose compile,
+   * From the Arduino IDE select *Edit->File->Preferences*.
+   * Find the selection: *"Show verbose output during: [] compilation [] upload"*
+   * Check the box for *"compilation"*
+* Open your sketch.
+* Run *Verify*, (*Sketch->Verify/Compile*).
+* The summary will appear near the end of the *Verify/Compile* output, in the *message area*.
+
+
+# Generate .MAP File
+Adding this line to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt) will get you a map file in the build directory:
+```
 compiler.c.elf.extra_flags=-Wl,-Map,{build.path}/{build.project_name}.map
 
 ```
