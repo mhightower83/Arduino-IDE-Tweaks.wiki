@@ -192,8 +192,8 @@ Example file contents for: [`globals.h`](https://raw.githubusercontent.com/mhigh
 To set compiler flags, specific to a Sketch, you create the file
 `compiler_flags.txt`, in your Sketch's directory and place your sketch specific
 compiler flag options in it.
-This file is effectively added to the gcc/g++ command line as
-`@compiler_flags.txt`. Thus, whatever you would have used in a gcc/g++ *@file*
+This file will be added to the gcc/g++ command line using the
+`@file` option. Thus, whatever you would have used in a gcc/g++ *@file*
 option, should work here.
 
 Example file contents for: [`compiler_flags.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/test/test_globals_h/compiler_flags.txt)
