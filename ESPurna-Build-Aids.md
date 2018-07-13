@@ -1,22 +1,20 @@
 # Arduino-IDE Tweaks to Aid in Building ESPurna Firmware
 
 To aid in building the [ESPurna Firmware](https://github.com/xoseperez/espurna/wiki) under the *Arduino IDE*, I created a board selection of *ESPurna* with different board *models* to supply the defines needed for building firmware for a specific device. This was done by adding the files `boards.local.txt` and `platform.local.txt` to the ESP8266 hardware platform folder where `boards.txt` and `platform.txt` already exist.
+To find this folder see 
+[Finding Platform Folder](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/Finding-Platform-Folder).
 
-Example locations would be: 
- * `C:\Users\YourUserId\AppData\Local\Arduino15\packages\esp8266\hardware\esp8266\2.3.0` or 
- * `/local/YourUserId/.arduino15/packages/esp8266/hardware/esp8266/2.3.0`
-
-With file `boards.local.txt` and `platform.local.txt` you are effectively updating `boards.txt` and `platform.txt` with out having to modify the original files. 
+With file `boards.local.txt` and `platform.local.txt` you are effectively updating `boards.txt` and `platform.txt` without having to modify the original files. 
 
 Examples of `boards.local.txt` and `platform.local.txt` are in this repository. These files should be edited to suit your build needs.
 
 Summary of files and possible locations:
   * `~YourUserId/.arduino15/packages/esp8266/hardware/esp8266/2.4.1/`[`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/platform.local.txt)
-  * `~YourUserId/.arduino15/packages/esp8266/hardware/esp8266/2.4.1/`[`boards.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/boards.local.txt) [1]
-  * `~YourUserId/.arduino15/packages/esp8266/hardware/esp8266/2.3.0/`[`boards.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/2.3.0/boards.local.txt) [1]
+  * `~YourUserId/.arduino15/packages/esp8266/hardware/esp8266/2.4.1/`[`boards.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/boards.local.txt)<sup><a href="#f1" id="a1">1</a></sup>
+  * `~YourUserId/.arduino15/packages/esp8266/hardware/esp8266/2.3.0/`[`boards.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/2.3.0/boards.local.txt)<sup><a href="#f1">1</a></sup>
   * `~YourUserId/.arduino15/packages/esp8266/hardware/esp8266/2.4.1/variants/sonoff/`[`pins_arduino.h`](https://github.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/variants/sonoff/pins_arduino.h)
 
- [1] The files `boards.local.txt` for core 2.3.0 and 2.4.1 are different. All other files are the same for core 2.3.0 and 2.4.1.
+ <sup><a id="f1">1. The files `boards.local.txt` for core 2.3.0 and 2.4.1 are different. All other files are the same for core 2.3.0 and 2.4.1.</a><a href="#a1" title="Back">↩</a></sup>
 
 File `platform.local.txt` also incorporates global defines. (see [global defines page for details](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines)). Do the following to finish support of global defines.
 
