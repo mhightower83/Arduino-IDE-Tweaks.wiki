@@ -1,6 +1,6 @@
 # Where Do I Put `platform.local.txt`?
 The file `platform.local.txt` needs to be in the hardware folder that supports the board platform you are using.
-To find the right folder, follow these steps:
+For example, to find the right folder for an ESP8266 board, follow these steps:
 * Select a board from the ESP8266 list.
 * Set *preferences* for a verbose compile,
    * From the Arduino IDE select *Edit->File->Preferences*.
