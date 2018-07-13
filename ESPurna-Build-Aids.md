@@ -24,35 +24,36 @@ Inside your Arduino **Sketchbook** folder, create a folder named `include`.
 Inside the include folder add or create the files `ide_global.h` and `global.h`.
 
 
-File contents for: [`ide_global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/ide_global.h)
+File contents for: [`ide_globals.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globals_h/include/ide_globals.h)
 ```
 #ifndef IDE_GLOBAL_H
 #define IDE_GLOBAL_H
 /**
  * This file lives at ~YourUserId/Arduino/include/ide_global.h
- * Defines placed here are made available to all sketches and modules built.
- *
- * Use with Caution.
+ * Defines, placed here, are made available to all sketches and modules built.
+ * See link for more information:
+ *   https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines
  *
  */
 
 #endif
+
 ```
-File contents for: [`global.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globalh/include/global.h)
+File contents for: [`globals.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globals_h/include/globals.h)
 ```
 #pragma once
-/** 
- * The following is true, when this file is placed in a sketch's directory:
- *
- * Defines placed in this sketch's global.h file are unique to this sketch's build. 
- * And will be used by all library and core modules for that build. 
+/**
+ * Defines, placed in this sketch's globals.h file, are unique to this sketch's
+ * build. And will be used by all library and core modules for that build.
+ * See link for more information:
+ *   https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines
  */
 
 ```
 
 Your resulting directory structure will look something like this:
-  * `~YourUserId/Arduino/include/ide_global.h`
-  * `~YourUserId/Arduino/include/global.h`
+  * `~YourUserId/Arduino/include/ide_globals.h`
+  * `~YourUserId/Arduino/include/globals.h`
 
 This copy of `global.h` is a default or template. You do not want to make changes to it. It should be left empty. It is used during the build process, when your sketch doesn't have one. To create global defines for your Sketch, you create a global.h file in your Sketch's directory and add defines to it.
 
