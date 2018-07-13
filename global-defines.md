@@ -237,7 +237,7 @@ Example file contents for: [`ide_globals.h`](https://raw.githubusercontent.com/m
 This method contains inspirations from the following:
 1. <small id="f1">[Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification) - Has the specifics for creating a `platform.local.txt` file.
 </small>[↩](#a1)
-2. <small id="f2">[Include global UserSettings.h file  #15](https://github.com/arduino/arduino-builder/issues/15)</small>[↩](#a2)
-3. <small id="f3">[HOWTO: Store Project Settings](<https://forum.pjrc.com/threads/38533-HOWTO-Store-Projects-settings-(like-F_CPU-USB-Keyboard-layout?p=172835&viewfull=1#post172835>)</small>[↩](#a3)
-4. <small id="f4">[Use recipe.hooks feature of the platform.txt file #41](https://github.com/stm32duino/Arduino_Core_STM32/issues/41)</small>[↩](#a4)
-5. <small id="f5">[Added recipe.hooks feature to override gcc options](https://github.com/fpistm/Arduino_Core_STM32/commit/130c5ab3ba52d282a86cba2774481da9222b2484)</small>[↩](#a5)
+2. <small id="f2">[Include global UserSettings.h file  #15](https://github.com/arduino/arduino-builder/issues/15)</small>[↩](#a1)
+3. <small id="f3">[HOWTO: Store Project Settings](<https://forum.pjrc.com/threads/38533-HOWTO-Store-Projects-settings-(like-F_CPU-USB-Keyboard-layout?p=172835&viewfull=1#post172835>)</small>[↩](#a1)
+4. <small id="f4">[Use recipe.hooks feature of the platform.txt file #41](https://github.com/stm32duino/Arduino_Core_STM32/issues/41)</small>[↩](#a1)
+5. <small id="f5">[Added recipe.hooks feature to override gcc options](https://github.com/fpistm/Arduino_Core_STM32/commit/130c5ab3ba52d282a86cba2774481da9222b2484)</small>[↩](#a1)
