@@ -26,7 +26,7 @@ For this do the following:
 
 
 # Generate .MAP File
-Adding this line to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt) will get you a map file in the build directory:
+Add this line to [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/map/platform.local.txt) to have a map file created in the build directory, when you run *Verify/Compile*:
 ```
 compiler.c.elf.extra_flags=-Wl,-Map,{build.path}/{build.project_name}.map
 
