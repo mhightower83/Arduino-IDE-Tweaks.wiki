@@ -11,9 +11,11 @@ Add these lines to [`platform.local.txt`](https://raw.githubusercontent.com/mhig
 ```
 
 tools.elfsum.cmd=xtensa-lx106-elf-objdump
-tools.elfsum.path={compiler.path}
+tools.elfsum.path.linux={runtime.tools.xtensa-lx106-elf-gcc.path}/bin/
+tools.elfsum.path.windows={runtime.tools.xtensa-lx106-elf-gcc.path}\bin\
 tools.elfsum.flags=-h -w --section=.text --section=.irom0.text --section=.data --section=.bss --section=.rodata
-recipe.hooks.linking.postlink.1.pattern="{tools.elfsum.path}{tools.elfsum.cmd}" {tools.elfsum.flags} "{build.path}/{build.project_name}.elf"
+recipe.hooks.linking.postlink.01.pattern.linux="{tools.elfsum.path}{tools.elfsum.cmd}" {tools.elfsum.flags} {tools.elfsum.extra_flags} "{build.path}/{build.project_name}.elf"
+recipe.hooks.linking.postlink.01.pattern.windows="{tools.elfsum.path}{tools.elfsum.cmd}" {tools.elfsum.flags} {tools.elfsum.extra_flags} "{build.path}\{build.project_name}.elf"
 
 ```
 # Generate .MAP File
