@@ -13,7 +13,7 @@ For example, to find the right folder for an ESP8266 board, follow these steps:
 and make note of the path. This line will be near the top, before "Detecting libraries used...".
 This is the location you need to remember for saving `platform.local.txt`.
 
-Sample of Arduino IDE *message area* text:
+A sample of Arduino IDE *message area* text:
 ```
   C:\Program Files (x86)\Arduino\arduino-builder -dump-prefs ...
   C:\Program Files (x86)\Arduino\arduino-builder -compile -logger=machine ...
