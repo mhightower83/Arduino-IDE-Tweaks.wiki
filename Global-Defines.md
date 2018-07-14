@@ -135,7 +135,7 @@ compiler.cpp.extra_flags={compiler.global_flags}
 
 
 #
-# Here we handle the copying of global files, in there respective locations,
+# Here we handle the copying of global files, in their respective locations,
 # to the build tree. With attention to newness as needed.
 # compiler_flags.txt needs more attention because .txt files are not
 # tracked in the build dependencies. This is addressed my managing a ghost
