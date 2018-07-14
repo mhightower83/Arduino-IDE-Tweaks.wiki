@@ -4,7 +4,7 @@ To aid in building the [ESPurna Firmware](https://github.com/xoseperez/espurna/w
 To find this folder see 
 [Finding Platform Folder](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/Finding-Platform-Folder).
 
-With file `boards.local.txt` and `platform.local.txt` you are effectively updating `boards.txt` and `platform.txt` without having to modify the original files. 
+With file `boards.local.txt` and `platform.local.txt`, you are effectively updating `boards.txt` and `platform.txt` without having to modify the original files. 
 
 Examples of `boards.local.txt` and `platform.local.txt` are in this repository. These files should be edited to suit your build needs.
 
@@ -41,7 +41,7 @@ File contents for: [`globals.h`](https://raw.githubusercontent.com/mhightower83/
 ```
 #pragma once
 /**
- * Defines, placed in this sketch's globals.h file, are unique to this sketch's
+ * Defines, placed in this sketch's globals.h file, are unique to this Sketch's
  * build. And will be used by all library and core modules for that build.
  * See link for more information:
  *   https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/global-defines
@@ -53,6 +53,6 @@ Your resulting directory structure will look something like this:
   * `~YourUserId/Arduino/include/ide_globals.h`
   * `~YourUserId/Arduino/include/globals.h`
 
-This copy of `global.h` is a default or template. You do not want to make changes to it. It should be left empty. It is used during the build process, when your sketch doesn't have one. To create global defines for your Sketch, you create a global.h file in your Sketch's directory and add defines to it.
+This copy of `global.h` is a default or template. You do not want to make changes to it. It should be left empty. It is used during the build process when your sketch doesn't have one. To create global defines for your Sketch, you create a global.h file in your Sketch's directory and add defines to it.
 
 For information on what you can do with `boards.txt`, `boards.local.txt`, `platform.txt`, and `platform.local.txt` see the [Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification).
