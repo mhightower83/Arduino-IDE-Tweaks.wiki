@@ -1,7 +1,7 @@
 # Sketch Specific Build Properties
 
 # Note, This an advanced user topic
-Editorial Note: While I think the setup and use of this, is easy and straight forward.
+Editorial Note: While I think the setup and use of this, is easy and straightforward.
 I may be wrong. If you are new to programming and just getting started with Arduino, I think it is unlikely, that you will need this.
 At least not yet. :) On the other hand, if you managed to
 find this Wiki, you may have been searching for this capability. Enjoy!
@@ -19,11 +19,11 @@ the file `platform.local.txt`<sup><a href="#f1" id="a1">1</a></sup> to the *plat
 * Allows you to keep a `.h` file in your Sketch directory, that will be used
 to store global defines. This file will be implicitly included with every
 module built for your Sketch. Do not directly include it in any of your sketch files or
- in any other source files. The default file name for this is `globals.h`.
+in any other source files. The default file name for this is `globals.h`.
 * Allows you to keep, project specific compiler build flags, in a file in your
 Sketch directory. The default file name for this is `compiler_flags.txt`. An
 effort was made, to get build dependencies to track this file. (seems to work)
-* Allows for a global global set of defines, that are applied to all
+* Allows for global global defines that are applied to all
 Arduino IDE Sketches. The default path/file for this is `include/ide_globals.h`
 in the *Sketchbook* directory. This file will be implicitly included with every module built.
 Note, it should not be directly specified in any of the source files.
@@ -31,7 +31,7 @@ Note, it should not be directly specified in any of the source files.
 No need to create empty/dummy files, when not used.
 * The initial addition of `platform.local.txt` should not change anything, beyond
 a few additional lines lost in the *message area* spew, during a Verify/Compile.
-* No build changes from the normal, until you create one of the special files.
+* No build changes from the normal until you create one of the special files.
 
 # Setup/Install
 Prerequisites:
@@ -55,7 +55,7 @@ You can locate that folder by doing the following steps.
 and make note of the path. This line will be near the top, before "Detecting libraries used...".
 This is the location you need to remember for saving `platform.local.txt`.
 
-Sample of Arduino IDE *message area* text:
+A sample of Arduino IDE *message area* text:
 ```
   C:\Program Files (x86)\Arduino\arduino-builder -dump-prefs ...
   C:\Program Files (x86)\Arduino\arduino-builder -compile -logger=machine ...
@@ -77,7 +77,7 @@ Summary of files to be added or optional:
 * In *Sketchbook* folder `include/ide_globals.h`, *Optional*
 
 
-Copy and past into your editor the `platform.local.txt` text shown below.
+Copy and paste into your editor the `platform.local.txt` text shown below.
 At this time, you should also replace `YourUserId` with your *UsedID*. This the
 string that aids in selecting your home directory. This is usually the *UserID*.
 Then save as `platform.local.txt` to the *platform* folder you made note of,
@@ -192,9 +192,9 @@ Example file contents for: [`globals.h`](https://raw.githubusercontent.com/mhigh
 To set compiler flags, specific to a Sketch, you create the file
 `compiler_flags.txt`, in your Sketch's directory and place your sketch specific
 compiler flag options in it.
-This file will be added to the gcc/g++ command line using the
-`@file` option. Thus, whatever you would have used in a gcc/g++ *@file*
-option, should work here.
+This file will be added to the GCC/G++ command line using the
+`@file` option. Thus, whatever you would have used in a GCC/G++ *@file*
+option should work here.
 
 Example file contents for: [`compiler_flags.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/test/test_globals_h/compiler_flags.txt)
 ```
@@ -206,10 +206,10 @@ For this, you need to create a folder, `include`, inside your
 Arduino *Sketchbook* folder. Then inside the `include` folder create the
 file `ide_globals.h` and place your global global defines in it. If you have
 not fixed-up `custom.userid=YourUserId` with a correct UserID, you must
- do so now for this option to work.
+do so now for this option to work.
 
 >The *Sketchbook* directory is commonly named `Arduino` and is
-located in the users home directory, at least on linux. On Windows maybe in the Document folder.
+located in the users home directory, at least on Linux. On Windows maybe in the Document folder.
 >To locate your *Sketchbook* folder:
 * Start the Arduino IDE
 * Select *File->Preferences*
