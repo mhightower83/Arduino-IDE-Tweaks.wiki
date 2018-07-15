@@ -1,5 +1,8 @@
 # Arduino-IDE Tweaks to Aid in Building ESPurna Firmware
 
+# **Under reconstruction**
+
+
 To aid in building the [ESPurna Firmware](https://github.com/xoseperez/espurna/wiki) under the *Arduino IDE*, I created a board selection of *ESPurna* with different board *models* to supply the defines needed for building firmware for a specific device. This was done by adding the files `boards.local.txt` and `platform.local.txt` to the ESP8266 hardware platform folder where `boards.txt` and `platform.txt` already exist.
 To find this folder see 
 [Finding Platform Folder](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/Finding-Platform-Folder).
