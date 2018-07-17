@@ -218,8 +218,8 @@ located in the users home directory, at least on Linux. On Windows maybe in the 
 
 Example file contents for: [`ide_globals.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/globals_h/include/ide_globals.h)
 ```
-#ifndef IDE_GLOBAL_H
-#define IDE_GLOBAL_H
+#ifndef IDE_GLOBALS_H
+#define IDE_GLOBALS_H
 /*
  * This file lives at ~YourUserId/Arduino/include/ide_global.h
  * Defines, placed here, are made available to all sketches and modules built.
