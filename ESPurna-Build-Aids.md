@@ -14,7 +14,7 @@ Summary of files and folders to be added or optional:
 * In *platform* folder [`platform.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/platform.local.txt)
 * In *platform* folder [`boards.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/boards.local.txt)<sup><a href="#f1" id="a1">1</a></sup> for core 2.4.1 or 
 * In *platform* folder [`boards.local.txt`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/2.3.0/boards.local.txt)<sup><a href="#f1">1</a></sup> for core 2.3.0
-* In *platform* folder [`variants/sonoff/pins_arduino.h`](https://github.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/variants/sonoff/pins_arduino.h)
+* In *platform* folder [`variants/sonoff/pins_arduino.h`](https://raw.githubusercontent.com/mhightower83/Arduino-IDE-Tweaks/master/espurna/variants/sonoff/pins_arduino.h)
 * In *Sketch's* folder `globals.h`, *Optional*
 * In *Sketch's* folder `compiler_flags.txt`, *Optional*
 * In *Sketchbook* folder `include/ide_globals.h`, *Optional*
