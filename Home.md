@@ -17,7 +17,7 @@ Information on optimization found [here](http://www.instructables.com/id/Arduino
 
 Arduino ESP8266 [core documentation](https://arduino-esp8266.readthedocs.io/en/latest/index.html)
 
-[A Beginner's Guide to the ESP8266](https://tttapa.github.io/ESP8266/Chap01%20-%20ESP8266.html)
+[A Beginner's Guide to the ESP8266, Pieter P, 08-03-2017-2017](https://tttapa.github.io/ESP8266/Chap01%20-%20ESP8266.html)
 
 [Kolban’s book on the ESP8266](http://neilkolban.com/tech/esp8266/)
 
