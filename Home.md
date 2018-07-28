@@ -19,7 +19,7 @@ Arduino ESP8266 [core documentation](https://arduino-esp8266.readthedocs.io/en/l
 
 [A Beginner's Guide to the ESP8266](https://tttapa.github.io/ESP8266/Chap01%20-%20ESP8266.html)
 
-[Another book on ESP8266](http://neilkolban.com/tech/esp8266/)
+[Kolban’s book on the ESP8266](http://neilkolban.com/tech/esp8266/)
 
 Look here for info on creating/managing libraries as well as other useful details for the Arduino-IDE: [Arduino Wiki](https://github.com/arduino/Arduino/wiki)
 
