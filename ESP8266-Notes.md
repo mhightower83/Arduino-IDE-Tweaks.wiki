@@ -9,4 +9,4 @@ Pointers to lwIP stuff:
 * [lwIP wiki](http://lwip.wikia.com/wiki/LwIP_Wiki)
 * [m-lab lwIP](https://github.com/m-labs/lwip)
 * [m-labs/lwip/doc](https://github.com/m-labs/lwip/tree/master/doc)
-* [Self documentation of the source code is regularly extracted from the current Git sources](http://www.nongnu.org/lwip/2_0_x/index.html)
+* [Self documentation of the source code extracted from Git sources](http://www.nongnu.org/lwip/2_0_x/index.html)
