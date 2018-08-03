@@ -5,7 +5,7 @@ A manual for the _newlib C Library_ can be found [here](ftp://sourceware.org/pub
 ## TZ Variable
 For _libc_ to handle timezone and daylight savings time for a local, the TZ environment variable needs to be set.
 A description of the format can be found [here on page 289](ftp://sourceware.org/pub/newlib/libc.pdf) and 
-[here](https://www.ibm.com/developerworks/aix/library/au-aix-posix/index.html#10UnderstandthePOSIXformatoutline)
+[here](https://www.ibm.com/developerworks/aix/library/au-aix-posix/index.html#10UnderstandthePOSIXformatoutline).
 
-Also when calling `configTime()`, use 0 for timezone and daylight options. This causes sntp code to maintain a GMT zoned
-time. The _libc_ time function calls works off GMT zoned time.
+Also when calling `configTime()`, use 0 for timezone and daylight options. This causes sntp code to maintain a GMT zone
+time. The _libc_ time function calls works off GMT zone time.
