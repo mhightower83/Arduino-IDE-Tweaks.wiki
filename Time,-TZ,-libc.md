@@ -1,5 +1,5 @@
 ## Time
-With Core 2.4.0 _newlib C Library_ (_libc_) was added. And thus support for a common time functions.
+With Arduino ESP8266 Core 2.4.0 _newlib C Library_ (_libc_) was added. And thus support for a common time functions.
 Manual for _newlib C Library_ [here](ftp://sourceware.org/pub/newlib/libc.pdf)
 
 ## TZ Variable
