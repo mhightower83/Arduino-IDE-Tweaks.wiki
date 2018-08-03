@@ -1,6 +1,6 @@
 ## Time
-With Arduino ESP8266 Core 2.4.0 _newlib C Library_ (_libc_) was added. And thus support for a common time functions.
-Manual for _newlib C Library_ [here](ftp://sourceware.org/pub/newlib/libc.pdf)
+With the Arduino ESP8266 Core version number 2.4.0, the _newlib C Library_ (_libc_) was added. And thus support for a familure colection of time functions has been added.
+A manual for _newlib C Library_ can be found [here](ftp://sourceware.org/pub/newlib/libc.pdf)
 
 ## TZ Variable
 For _libc_ to handle timezone and daylight savings time for a local, the TZ environment variable needs to be set.
