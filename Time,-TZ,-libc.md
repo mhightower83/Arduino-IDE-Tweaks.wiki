@@ -9,3 +9,6 @@ A description of the format can be found [here on page 289](ftp://sourceware.org
 
 Also when calling `configTime()`, use 0 for timezone and daylight options. This causes sntp code to maintain a GMT zone
 time. The _libc_ time function calls works off GMT zone time.
+
+## DHCP NTP Servers
+A call to `dhcp_set_ntp_servers()` will overwrite any NTP Server Names set by a previous call to `configTime()`. `dhcp_set_ntp_servers()` is called as part of the DHCP process. When `lwIP` is built with the defines: `LWIP_DHCP` and `SNTP_GET_SERVERS_FROM_DHCP` set.
