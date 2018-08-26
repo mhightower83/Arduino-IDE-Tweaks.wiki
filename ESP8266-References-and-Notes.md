@@ -11,3 +11,6 @@ Pointers to lwIP stuff:
 * [m-labs/lwip/doc](https://github.com/m-labs/lwip/tree/master/doc)
 * [Self documentation of the source code, extracted from Git sources.](http://www.nongnu.org/lwip/2_0_x/index.html)
 * [esp82xx-nonos-linklayer](https://github.com/d-a-v/esp82xx-nonos-linklayer)
+
+Interesting Arduino ESP8266 Projects:
+* [fauxmoESP (Alexa support via Philips Hue](https://bitbucket.org/xoseperez/fauxmoesp)
