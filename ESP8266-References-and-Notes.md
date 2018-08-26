@@ -13,4 +13,4 @@ Pointers to lwIP stuff:
 * [esp82xx-nonos-linklayer](https://github.com/d-a-v/esp82xx-nonos-linklayer)
 
 Interesting Arduino ESP8266 Projects:
-* [fauxmoESP (Alexa support via Philips Hue](https://bitbucket.org/xoseperez/fauxmoesp)
+* [fauxmoESP (Alexa support via Philips Hue)](https://bitbucket.org/xoseperez/fauxmoesp)
