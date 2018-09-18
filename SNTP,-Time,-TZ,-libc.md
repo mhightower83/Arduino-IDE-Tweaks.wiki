@@ -3,19 +3,33 @@ With the Arduino ESP8266 Core version number 2.4.0, the _newlib C Library_ (_lib
 A manual for the _newlib C Library_ can be found [here](ftp://sourceware.org/pub/newlib/libc.pdf)
 
 ## TZ Variable
-For _libc_ to handle timezone and daylight savings time for a local, the TZ environment variable must be set.
+For _libc_ to handle timezone and daylight savings time for a local, the `TZ` environment variable must be set.
 A description of the format can be found [here on page 289](ftp://sourceware.org/pub/newlib/libc.pdf) and 
-[here](https://www.ibm.com/developerworks/aix/library/au-aix-posix/index.html#10UnderstandthePOSIXformatoutline).
+[here](https://www.ibm.com/developerworks/aix/library/au-aix-posix/index.html#10UnderstandthePOSIXformatoutline). After setting `TZ`, a call to `tzset()` will parse the TZ enviornment variable and store the results for later use by localtime() and other time functions. After the call to `tzset()`, we no longer need to tie up memory with the `TZ` environment variable; however, `unsetenv()` does not work as you would expect. `unsetenv()` will remove the variable from the environment table; however, its memory allocation is not free-ed. 
+
+Due to the legacy nature of _libc_, the way the environment table works is less than optimal for an embedded environment. When environment variables are unset with `unsetenv()` or updated using `set()` the old memory allocations are never released. This was done this way, because there was no way to notify that a change was made and the old value was invalid. Thus small leaks were allowed. This was tolerable with a transient application, where the leaks would be free-ed at termination. This behavior is not so nice in a memory tight embedded environment, were this is no application to terminate. To work around this I use the following function to handle processing a `tzset()`. I setup a temporary environment table for `tzset()` to reference, then restore the old table pointer afterward. `tzset()` parses and stores all the information it needs. While `tzset()` does save a copy of the pointer to the environment variable it parsed. It is only used to compare against a future `TZ` environment variable for change detection. If in a future call to `tzset()`, `TZ` is not found no changes will be made to its saved data.
+```
+extern char **environ;
+void setTimeTZ(const char *tz) {
+  char **old_environ = environ;
+  char * tzEnv[2] = { (char *)tz, NULL };
+  environ = &tzEnv[0];
+  tzset();
+  environ = old_environ;
+}
+
+setTimeTZ("PST+08PDT+07,M3.2.0M11.1.0");
+```
 
 Also when calling `configTime()`, use 0 for timezone and daylight options. This causes the sntp code to maintain a GMT zone time. The _libc_ time function calls works off GMT zone time.
 
 ## DHCP and NTP Server - Observations
-* The char strings pointers used to identify NTP Servers in the call to `configTime()` cannot be ephemeral. 
-* A call to `dhcp_set_ntp_servers()` will overwrite any _NTP Server Names_ set by a previous call to `configTime()` or `sntp_setservername()`.
-* When `dhcp_set_ntp_servers()` is called with a list of NTP Server Addresses, any remaining possitions, not set from the list, are cleared.
-* `dhcp_set_ntp_servers()` is called as part of the DHCP process. When `lwIP` is built with the defines: `LWIP_DHCP` and `SNTP_GET_SERVERS_FROM_DHCP` set.
-* Calls to `sntp_setserver()`, when built with `SNTP_SERVER_DNS` defined, will set to `NULL` the _NTP Server Name_ set by a previous call to `sntp_setservername()`. Note, this is how `dhcp_set_ntp_servers()` is clearing previously set _NTP Server Names_.
-* In summary, when the DHCP server has been configured to give out _NTP Server Names_,
+* Summary, when the DHCP server has been configured to give out _NTP Server Names_,
 calling `configTime()` with one to three _NTP Server Name_ arguments has no effect. You just as well be calling with nullptr, `configTime(0, 0, nullptr, nullptr, nullptr)`.
 * When the DHCP server has _not_ been configured to give out _NTP Server Name_, then the _NTP Server Names_ provided by configTime() are used.
-* This information is my interpited of the code at `tools\sdk\lwip2\builder\lwip2-src\src\apps\sntp\sntp.c`.
+* The above summary is my interpretation of the code at `tools\sdk\lwip2\builder\lwip2-src\src\apps\sntp\sntp.c`.
+  * The char strings pointers used to identify NTP Servers in the call to `configTime()` cannot be ephemeral. 
+  * A call to `dhcp_set_ntp_servers()` will overwrite any _NTP Server Names_ set by a previous call to `configTime()` or `sntp_setservername()`.
+  * When `dhcp_set_ntp_servers()` is called with a list of NTP Server Addresses, any remaining possitions, not set from the list, are cleared.
+  * `dhcp_set_ntp_servers()` is called as part of the DHCP process. When `lwIP` is built with the defines: `LWIP_DHCP` and `SNTP_GET_SERVERS_FROM_DHCP` set.
+  * Calls to `sntp_setserver()`, when built with `SNTP_SERVER_DNS` defined, will set to `NULL` the _NTP Server Name_ set by a previous call to `sntp_setservername()`. Note, this is how `dhcp_set_ntp_servers()` is clearing previously set _NTP Server Names_.
