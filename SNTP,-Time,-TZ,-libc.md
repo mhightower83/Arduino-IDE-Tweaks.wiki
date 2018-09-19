@@ -9,6 +9,8 @@ A description of the format can be found [here on page 289](ftp://sourceware.org
 
 Due to the legacy nature of _libc_, the way the environment table works is less than optimal for an embedded environment. When environment variables are unset with `unsetenv()` or updated using `set()` the old memory allocations are never released. This was done this way because there was no way to notify that a change had been made and the old value was invalid. Thus small leaks were allowed. This was tolerable with a transient application, where the leaks would be free-ed at termination. This behavior is not so nice in a memory tight embedded environment, where there is no application to terminate. To work around this I use the following function to handle processing a `tzset()` call. I set up a temporary environment table for `tzset()` to reference, then restore the old table pointer afterward. `tzset()` parses and stores all the information it needs. While `tzset()` does save a copy of the pointer to the environment variable, it parsed. It is only used to compare against a future `TZ` environment variable for change detection. If `TZ` is not set in a future call to `tzset()`, no changes are made to its saved data.
 ```
+#include <time.h>
+
 extern char **environ;
 void setTimeTZ(const char *tz) {
   char **old_environ = environ;
@@ -18,10 +20,17 @@ void setTimeTZ(const char *tz) {
   environ = old_environ;
 }
 
-setTimeTZ("PST+08PDT+07,M3.2.0M11.1.0");
+void setup() {
+  ...
+  setTimeTZ("PST+08PDT+07,M3.2.0M11.1.0");
+  configTime(0, 0, "pool.ntp.org");
+  // or   configTime(0, 0, "0.pool.ntp.org", "1.pool.ntp.org", "2.pool.ntp.org");
+  ...
+}
+...
 ```
 
-Also when calling `configTime()`, use 0 for timezone and daylight options. This causes the sntp code to maintain a GMT zone time. The _libc_ time function calls works off GMT zone time.
+Also in the call to `configTime()`, use 0 for timezone and daylight options. This sets up the _lwIP_ sntp code to return GMT zone time. You want GMT zone time to pass to the _libc_ time function calls.
 
 ## DHCP and NTP Server - Observations
 * The character arrays used to identify the NTP Servers in the call to `configTime()` must be gobal, static or permanently allocated memory. These pointers may be referenced long after the calling function has exited.
