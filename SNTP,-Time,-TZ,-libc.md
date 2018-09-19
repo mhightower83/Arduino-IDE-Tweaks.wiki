@@ -24,11 +24,11 @@ setTimeTZ("PST+08PDT+07,M3.2.0M11.1.0");
 Also when calling `configTime()`, use 0 for timezone and daylight options. This causes the sntp code to maintain a GMT zone time. The _libc_ time function calls works off GMT zone time.
 
 ## DHCP and NTP Server - Observations
-* Summary, when the DHCP server has been configured to give out _NTP Server Names_,
+* The character arrays used to identify the NTP Servers in the call to `configTime()` must be gobal, static or permanently allocated memory. These pointers may be referenced long after the calling function has exited.
+* When the DHCP server has been configured to give out _NTP Server Names_,
 calling `configTime()` with one to three _NTP Server Name_ arguments has no effect. You just as well be calling with nullptr, `configTime(0, 0, nullptr, nullptr, nullptr)`.
 * When the DHCP server has _not_ been configured to give out _NTP Server Name_, then the _NTP Server Names_ provided by configTime() are used.
 * The above summary is my interpretation of the code at `tools\sdk\lwip2\builder\lwip2-src\src\apps\sntp\sntp.c`.
-  * The char strings pointers used to identify NTP Servers in the call to `configTime()` cannot be ephemeral. 
   * A call to `dhcp_set_ntp_servers()` will overwrite any _NTP Server Names_ set by a previous call to `configTime()` or `sntp_setservername()`.
   * When `dhcp_set_ntp_servers()` is called with a list of NTP Server Addresses, any remaining possitions, not set from the list, are cleared.
   * `dhcp_set_ntp_servers()` is called as part of the DHCP process. When `lwIP` is built with the defines: `LWIP_DHCP` and `SNTP_GET_SERVERS_FROM_DHCP` set.
