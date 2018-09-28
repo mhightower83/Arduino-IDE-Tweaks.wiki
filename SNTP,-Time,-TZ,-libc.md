@@ -3,7 +3,7 @@ With the Arduino ESP8266 Core version number 2.4.0, the _newlib C Library_ (_lib
 A manual for the _newlib C Library_ can be found [here](ftp://sourceware.org/pub/newlib/libc.pdf)
 
 ## TZ Variable and tzset()
-For _libc_ to handle timezone and daylight savings time for a local, the `TZ` environment variable must be set.
+For _libc_ to handle timezone and daylight savings time for a locale, the `TZ` environment variable must be set.
 A description of the format can be found [here](https://sourceware.org/newlib/libc.html#tzset) and a little bit more information on the POSIX format can be found [here](https://www.ibm.com/developerworks/aix/library/au-aix-posix/index.html#10UnderstandthePOSIXformatoutline). After setting `TZ`, a call to `tzset()` will parse the TZ environment variable and set the shared timezone information for _libc_/time functions. After the call to `tzset()`, we no longer need to tie up memory with the `TZ` environment variable; however, `unsetenv()` does not work as you would expect. `unsetenv()` will remove the variable from the environment table; however, its memory allocation is not free-ed. 
 >TMI: The shared timezone information consists of three external variables: _timezone, _daylight, and tzname. Also, there are structures __tzinfo_type and __tzrule_type, that hold the specifics for handling time change.
 
