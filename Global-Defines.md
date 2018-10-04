@@ -15,7 +15,7 @@ This *tweak* enables a Sketch to have a unique set of build properties,
 that apply to all library and core modules built. This is done by adding
 the file `platform.local.txt`<sup><a href="#f1" id="a1">1</a></sup> to the *platform* folder.
 
-# Requirements
+# Implementation Objectives
 * Allows you to keep a `.h` file in your Sketch directory, that will be used
 to store global defines. This file will be implicitly included with every
 module built for your Sketch. Do not directly include it in any of your sketch files or
