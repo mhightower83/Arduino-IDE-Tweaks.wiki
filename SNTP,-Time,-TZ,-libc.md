@@ -51,3 +51,39 @@ Also in the call to `configTime()`, use 0 for timezone and daylight options. Thi
   * When `dhcp_set_ntp_servers()` is called with a list of NTP Server Addresses, any remaining possitions, not set from the list, are cleared.
   * `dhcp_set_ntp_servers()` is called as part of the DHCP process. When `lwIP` is built with the defines: `LWIP_DHCP` and `SNTP_GET_SERVERS_FROM_DHCP` set.
   * Calls to `sntp_setserver()`, when built with `SNTP_SERVER_DNS` defined, will set to `NULL` the _NTP Server Name_ set by a previous call to `sntp_setservername()`. Note, this is how `dhcp_set_ntp_servers()` is clearing previously set _NTP Server Names_.
+## Bash Script to Extact a List of TZ Values
+This simple script will write a csv file of TZ values, based on the information located at `usr/share/zoneinfo/posix` on a Linux System.
+```
+#!/bin/bash
+
+zoneinfodir="/usr/share/zoneinfo/posix"
+
+printtz() {
+  while read -u3 adir; do
+
+    while read -u4 afile; do
+      echo "\"${afile}\",\"`tail -1 ${afile}`\""
+    done 4< <(
+         stat -L -c"%F %n" ${adir}/* |
+         grep -E ^regular\ file |
+         cut -d\  -f3)
+
+  done 3< <(
+       stat -L -c"%F %n" ${zoneinfodir}/* |
+       grep -E ^directory |
+       cut -d\  -f2)
+
+# Pickup the single zone Countries we missed above.
+  while read -u4 afile; do
+    echo "\"${afile}\",\"`tail -1 ${afile}`\""
+  done 4< <(
+       stat -L -c"%F %n" ${zoneinfodir}/* |
+       grep -E ^regular\ file |
+       cut -d\  -f3)
+}
+
+startat=`echo "${zoneinfodir}//" | wc -m`
+
+printtz | cut -c1,${startat}- | sort
+
+```
