@@ -25,7 +25,7 @@ void setTimeTZ(const char *tz) {
 
 void setup() {
   ...
-  setTimeTZ("PST+08PDT+07,M3.2.0M11.1.0");
+  setTimeTZ("PST8PDT,M3.2.0,M11.1.0");
   configTime(0, 0, "pool.ntp.org");
   // or   configTime(0, 0, "0.pool.ntp.org", "1.pool.ntp.org", "2.pool.ntp.org");
   ...
