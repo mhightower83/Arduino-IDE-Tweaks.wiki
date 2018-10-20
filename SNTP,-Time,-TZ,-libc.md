@@ -4,7 +4,14 @@ A manual for the _newlib C Library_ can be found [here](ftp://sourceware.org/pub
 
 ## TZ Variable and tzset()
 For _libc_ to handle timezone and daylight savings time for a locale, the `TZ` environment variable must be set.
-A description of the format can be found [here](https://sourceware.org/newlib/libc.html#tzset) and a little bit more information on the POSIX format can be found [here](https://www.ibm.com/developerworks/aix/library/au-aix-posix/index.html#10UnderstandthePOSIXformatoutline). After setting `TZ`, a call to `tzset()` will parse the TZ environment variable and set the shared timezone information for _libc_/time functions. After the call to `tzset()`, we no longer need to tie up memory with the `TZ` environment variable; however, `unsetenv()` does not work as you would expect. `unsetenv()` will remove the variable from the environment table; however, its memory allocation is not free-ed. 
+A description of the format can be found [here](https://sourceware.org/newlib/libc.html#tzset) and a little bit more information on the _POSIX format_ can be found [here](https://www.ibm.com/developerworks/aix/library/au-aix-posix/index.html#10UnderstandthePOSIXformatoutline). (TODO - improve _POSIX format_ info) Assuming you have a configured Linux system running, you might find the _POSIX formated_ TZ string you need by entering the following at a command prompt. 
+```
+tail -1 /etc/localtime
+
+```
+> I have noticed, that on today's Linux systems, the TZ environment variable is not set. However, the value is embedded in the files `/etc/local/time` or `/usr/share/zoneinfo/localtime`. These are not text files. You can use `tail -1 filename` to skip the binary stuff and displaying the text-based _POSIX formated_ TZ value.
+
+After setting `TZ`, a call to `tzset()` will parse the TZ environment variable and set the shared timezone information for _libc_/time functions. After the call to `tzset()`, we no longer need to tie up memory with the `TZ` environment variable; however, `unsetenv()` does not work as you would expect. `unsetenv()` will remove the variable from the environment table; however, its memory allocation is not free-ed. 
 >TMI: The shared timezone information consists of three external variables: _timezone, _daylight, and tzname. Also, there are structures __tzinfo_type and __tzrule_type, that hold the specifics for handling time change.
 
 Due to the legacy nature of _libc_, the way the environment table works is less than optimal for an embedded environment. When environment variables are unset with `unsetenv()` or updated using `setenv()` the old memory allocations are never released. This was done this way because there was no way to notify that a change had been made and the old value was invalid. Thus small leaks were allowed. This was tolerable with a transient application, where the leaks would be free-ed at termination. This behavior is not so nice in a memory tight embedded environment, where there is no application to terminate. It would be best that you only use `setenv()` in "run once" `init()` code.
