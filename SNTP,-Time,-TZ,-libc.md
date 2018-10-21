@@ -56,7 +56,7 @@ This simple script will write a csv file of TZ values, based on the information 
 ```
 #!/bin/bash
 #
-#   Copyright 2017 M Hightower
+#   Copyright 2018 M Hightower
 #
 #   Licensed under the Apache License, Version 2.0 (the "License");
 #   you may not use this file except in compliance with the License.
