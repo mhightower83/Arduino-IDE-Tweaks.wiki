@@ -72,32 +72,47 @@ This simple script will write a csv file of TZ values, based on the information 
 
 zoneinfodir="/usr/share/zoneinfo/posix"
 
-printtz() {
-  while read -u3 adir; do
-
+# print tz string from files in directory $1
+printtz(){
     while read -u4 afile; do
       echo "\"${afile}\",\"`tail -1 ${afile}`\""
     done 4< <(
-         stat -L -c"%F %n" ${adir}/* |
+         stat -L -c"%F %n" ${1}/* |
          grep -E ^regular\ file |
          cut -d\  -f3)
+}
+
+printdir() {
+  printtz "$zoneinfodir"
+
+  while read -u3 adir; do
+    printtz "${adir}"
+
+    # Check %adir for more directories
+    while read -u5 mdir; do
+      printtz "${mdir}"
+
+      # Check %mdir for missed directories
+      while read -u6 misseddir; do
+        echo "missed - `stat -L -c"%F %n" ${misseddir}`" >&2
+      done 6< <(
+           stat -L -c"%F %n" ${mdir}/* |
+           grep -E ^directory |
+           cut -d\  -f2 | sort)
+
+    done 5< <(
+         stat -L -c"%F %n" ${adir}/* |
+         grep -E ^directory |
+         cut -d\  -f2)
 
   done 3< <(
        stat -L -c"%F %n" ${zoneinfodir}/* |
        grep -E ^directory |
        cut -d\  -f2)
-
-# Pickup the single zone Countries we missed above.
-  while read -u4 afile; do
-    echo "\"${afile}\",\"`tail -1 ${afile}`\""
-  done 4< <(
-       stat -L -c"%F %n" ${zoneinfodir}/* |
-       grep -E ^regular\ file |
-       cut -d\  -f3)
 }
 
 startat=`echo "${zoneinfodir}//" | wc -m`
 
-printtz | cut -c1,${startat}- | sort
+printdir | cut -c1,${startat}- | sort
 
 ```
