@@ -9,6 +9,8 @@ A description of the format can be found [here](https://sourceware.org/newlib/li
 tail -1 /etc/localtime
 
 ```
+> While looking through the possible extracted TZ strings, I noticed that some of the _less than_/_greater than_ quoted values, do not look like they are properly formatted. Additionally, I am not sure that _less than_/_greater than_ quoted values are supported by _libc_. However, the code looks like it might just pass through anyway. I have not tested it.
+>
 > I have noticed, that on today's Linux systems, the `TZ` environment variable is not set. However, the value is embedded in the files `/etc/local/time` or `/usr/share/zoneinfo/localtime`. These are not text files. You can use `tail -1 filename` to skip the binary stuff and displaying the text-based _POSIX formated_ `TZ` value.
 
 After setting `TZ`, a call to `tzset()` will parse the `TZ` environment variable and set the shared timezone information for _libc_/time functions. After the call to `tzset()`, we no longer need to tie up memory with the `TZ` environment variable; however, `unsetenv()` does not work as you would expect. `unsetenv()` will remove the variable from the environment table; however, its memory allocation is not free-ed. 
