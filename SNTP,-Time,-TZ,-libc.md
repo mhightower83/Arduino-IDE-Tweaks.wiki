@@ -56,65 +56,36 @@ Also in the call to `configTime()`, use 0 for timezone and daylight options. Thi
 ## Bash Script to Extact a List of TZ Values
 This simple script will write a csv file of TZ values, based on the information located at `usr/share/zoneinfo/posix` on a Linux System.
 ```
-#!/bin/bash
-#
-#   Copyright 2018 M Hightower
-#
-#   Licensed under the Apache License, Version 2.0 (the "License");
-#   you may not use this file except in compliance with the License.
-#   You may obtain a copy of the License at
-#
-#       http://www.apache.org/licenses/LICENSE-2.0
-#
-#   Unless required by applicable law or agreed to in writing, software
-#   distributed under the License is distributed on an "AS IS" BASIS,
-#   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-#   See the License for the specific language governing permissions and
-#   limitations under the License.
+!/bin/bash
 
 zoneinfodir="/usr/share/zoneinfo/posix"
 
 # print tz string from files in directory $1
 printtz(){
-    while read -u4 afile; do
+    local afile adir
+
+    # Check %1 for files
+    while read -u3 afile; do
       echo "\"${afile}\",\"`tail -1 ${afile}`\""
-    done 4< <(
+    done 3< <(
          stat -L -c"%F %n" ${1}/* |
          grep -E ^regular\ file |
          cut -d\  -f3)
-}
 
-printdir() {
-  printtz "$zoneinfodir"
-
-  while read -u3 adir; do
-    printtz "${adir}"
-
-    # Check %adir for more directories
-    while read -u5 mdir; do
-      printtz "${mdir}"
-
-      # Check %mdir for missed directories
-      while read -u6 misseddir; do
-        echo "missed - `stat -L -c"%F %n" ${misseddir}`" >&2
-      done 6< <(
-           stat -L -c"%F %n" ${mdir}/* |
-           grep -E ^directory |
-           cut -d\  -f2 | sort)
-
-    done 5< <(
-         stat -L -c"%F %n" ${adir}/* |
+    # Check %1 for directories
+    while read -u3 adir; do
+      $0 "" "" "" "${adir}"
+    done 3< <(
+         stat -L -c"%F %n" ${1}/* |
          grep -E ^directory |
          cut -d\  -f2)
-
-  done 3< <(
-       stat -L -c"%F %n" ${zoneinfodir}/* |
-       grep -E ^directory |
-       cut -d\  -f2)
 }
 
-startat=`echo "${zoneinfodir}//" | wc -m`
-
-printdir | cut -c1,${startat}- | sort
+if [[ -n "${4}" ]]; then
+  printtz "$4"
+else
+  startat=`echo "${zoneinfodir}//" | wc -m`
+  printtz "${zoneinfodir}" | cut -c1,${startat}- | sort
+fi
 
 ```
