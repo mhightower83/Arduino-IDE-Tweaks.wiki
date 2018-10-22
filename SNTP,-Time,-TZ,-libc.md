@@ -56,7 +56,7 @@ Also in the call to `configTime()`, use 0 for timezone and daylight options. Thi
 ## Bash Script to Extact a List of TZ Values
 This simple script will write a csv file of TZ values, based on the information located at `usr/share/zoneinfo/posix` on a Linux System.
 ```
-!/bin/bash
+#!/bin/bash
 #
 #   Copyright 2018 M Hightower
 #
