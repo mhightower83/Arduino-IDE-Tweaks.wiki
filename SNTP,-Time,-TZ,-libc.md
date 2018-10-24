@@ -9,7 +9,7 @@ A description of the format can be found [here](https://sourceware.org/newlib/li
 tail -1 /etc/localtime
 
 ```
-> While looking through the possible extracted TZ strings, I noticed that some of the _less than_/_greater than_ quoted values, do not look like they are properly formatted. Additionally, I am not sure that _less than_/_greater than_ quoted values are supported by _libc_. However, the code looks like it might just pass through anyway. I have not tested it.
+> While looking through the possible extracted TZ strings, I noticed that some of the results have _less than/greater than_ symbols for quoted values. From my read of the source code for [`.../newlib/libc/time/tzset_r.c`](https://github.com/igrr/newlib-xtensa/blob/xtensa-2_2_0-lock-arduino/newlib/libc/time/tzset_r.c), the use of _less than/greater than_ symbols for quoting values for _std_ and _dst_ are not supported by _libc_.
 >
 > I have noticed, that on today's Linux systems, the `TZ` environment variable is not set. However, the value is embedded in the files `/etc/local/time` or `/usr/share/zoneinfo/localtime`. These are not text files. You can use `tail -1 filename` to skip the binary stuff and displaying the text-based _POSIX formated_ `TZ` value.
 
