@@ -1,14 +1,29 @@
 # Things I Don't Completely Understand.
 This is going to be a collection of topics and hints at possible answers that I cannot find authoritative answers to. Hints come from various sources such as issues postings, discussions etc.
-## The correct situations to use: delay(0), delay(1), yield(), and optimistic_yield().
+
+## The correct situations to use: `delay(0)`, `delay(1)`, `yield()`, and `optimistic_yield()`.
 delay() and yield() are basically understood; however, there appear to be some finer details to be understood. I cannot find any formal description of optimistic_yield() and its use.
 
 [Develo - devyte posted:](https://github.com/esp8266/Arduino/issues/1255#issuecomment-443467524)
 >Note: if the code here must yield, the correct way is with a delay(0) as originally proposed. That will yield when in CONT, and do nothing when in SYS. In contrast, optimistic_yield() only skips yield when called too soon after loop() entry.
 
-## Need a better understanding of references to CONT vs. SYS
+[Develo - devyte posted:](https://github.com/esp8266/Arduino/issues/5722#issuecomment-460674061)
+
+> The wifi callbacks execute in the SYS context, and you can't yield/delay in there. If you need to do that, I suggest to use the wifi callback to schedule another callback with your code that requires yield/delay. Scheduled functions execute as though they were called from the loop, I.e. in CONT context.
+>   
+> Same thing as the Ticker callback, etc.
+>   
+> In general, you should not do heavy operations in any callback. There are timing restrictions to observe.
 
 `delayMicroseconds(1000)` is not interchangeable with `delay(1)`. `delayMicroseconds()` does not call `yield()`; `delay()` will call `yield()`.[1](https://github.com/esp8266/Arduino/issues/2240)
 
+## Need a better understanding of references to CONT vs. SYS
+[hint](https://github.com/esp8266/Arduino/pull/4622)
+
+[reference to cont_t](https://github.com/esp8266/Arduino/pull/5133)
+
 ## No question Not Multithreaded
 [A Comment](https://github.com/esp8266/Arduino/issues/1870#issuecomment-334351103)
+
+## New function polledTimeout
+[see source PolledTimeout.h](https://github.com/esp8266/Arduino/blob/master/cores/esp8266/PolledTimeout.h)
