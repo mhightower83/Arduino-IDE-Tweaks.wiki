@@ -1,6 +1,16 @@
 # Things I Don't Completely Understand.
 This is going to be a collection of topics and hints at possible answers that I cannot find authoritative answers to. Hints come from various sources such as issues postings, discussions etc.
 
+## Interesting Note on ESP8266 programming
+[ESP8266 contention during programming](http://hydraraptor.blogspot.com/2018/04/esp8266-contention-during-programming.html) Found this from this [posted issue](https://github.com/esp8266/Arduino/issues/2428)
+
+[Also interesting GPIO-0 behavior during normal boot](https://zoetrope.io/tech-blog/esp8266-bootloader-modes-and-gpio-state-startup#gpio-state-on-startup)
+
+To do list:
+* Look at ways to use the presence of 26MHz signal on GPIO-0.
+* Can we detect when the driving signal starts.
+
+
 ## The correct situations to use: `delay(0)`, `delay(1)`, `yield()`, and `optimistic_yield()`.
 delay() and yield() are basically understood; however, there appear to be some finer details to be understood. I cannot find any formal description of optimistic_yield() and its use.
 
