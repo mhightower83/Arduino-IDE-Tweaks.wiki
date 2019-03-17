@@ -9,7 +9,7 @@ As a user, it can ease a whole lot of use cases, but you must be a responsible a
 * Starting with Core 2.5.0, Small String Optimization, SSO, was added. A *String* object can hold up to an [11 character string](https://github.com/esp8266/Arduino/pull/5690#issue-248304882) (+ '/0', 12 chars total) before an `alloc` is done.
 
 # WiFi Init Notes
-Start by extracting some interesting details from [Arduino ESP8266 Core Issue #1054](https://github.com/esp8266/Arduino/issues/1054#issuecomment-469923743) There are a lot more interesting points in this Iuuse discussion.
+Start by extracting some interesting details from [Arduino ESP8266 Core Issue #1054](https://github.com/esp8266/Arduino/issues/1054#issuecomment-469923743) There are a lot more interesting points in this issue discussion.
 
 * Correct order Set `mode` before calling `softAP`. [[ref]](https://github.com/esp8266/Arduino/issues/1054#issuecomment-158611389)
 ```
