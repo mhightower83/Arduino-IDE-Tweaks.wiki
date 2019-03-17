@@ -1,3 +1,13 @@
+# *String* Class - Use Considerations
+"In Libraries String use is not recommended by inexperienced programmers."
+
+[Based on Develo's comments:](https://github.com/esp8266/Arduino/issues/5886#issuecomment-473596808):
+The *String* class manages its own dynamic allocs internally, and the user must be aware of how it behaves in a tiny system like the ESP. Usage such as pass-by-value (Creates a copy, use pass by reference.) or long sequences of concats (Many small allocs causes heap fragmentation, use [`.reserve`](https://github.com/esp8266/Arduino/issues/5886#issuecomment-473593427).) are bad. Using when receiving chars and not knowing when the sequence ends is preferable to C-style manual handling of the dynamic allocs, so it's good.
+As a user, it can ease a whole lot of use cases, but you must be a responsible adult and use them correctly.
+* Use `.reserve` when many small `concat` operations may occur.
+* Pass by reference, not by value and use `const` when possible.
+* Starting with Core 2.5.0, Small String Optimization, SSO, was added. A *String* object can hold up to an [11 character string](https://github.com/esp8266/Arduino/pull/5690#issue-248304882) (+ '/0', 12 chars total) before an `alloc` is done.
+
 # WiFi Init Notes
 Start by extracting some interesting details from [Arduino ESP8266 Core Issue #1054](https://github.com/esp8266/Arduino/issues/1054#issuecomment-469923743) There are a lot more interesting points in this Iuuse discussion.
 
