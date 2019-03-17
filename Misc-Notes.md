@@ -1,3 +1,6 @@
+# ESP8266 Board Summary
+[here](https://tttapa.github.io/ESP8266/Chap04%20-%20Microcontroller.html) TODO: Need to verify internal pull up and pull down options against Expressive documentation.
+
 # *String* Class - Use Considerations
 "In Libraries String use is not recommended by inexperienced programmers."
 
