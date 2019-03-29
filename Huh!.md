@@ -1,5 +1,5 @@
 # Things I Don't Completely Understand.
-This is going to be a collection of topics and hints at possible answers that I cannot find authoritative answers to. Hints come from various sources such as issues postings, discussions etc.
+This is going to be a collection of topics and hints at possible answers that I cannot find authoritative answers to. Or haven't looked long enough. Hints come from various sources such as issues postings, discussions etc.
 
 ## Interesting Note on ESP8266 programming
 [ESP8266 contention during programming](http://hydraraptor.blogspot.com/2018/04/esp8266-contention-during-programming.html) Found this from this [posted issue](https://github.com/esp8266/Arduino/issues/2428)
