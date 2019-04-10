@@ -37,3 +37,8 @@ delay() and yield() are basically understood; however, there appear to be some f
 
 ## New function polledTimeout
 [see source PolledTimeout.h](https://github.com/esp8266/Arduino/blob/master/cores/esp8266/PolledTimeout.h)
+
+## Split IRAM into 2 linker sections to move std::fcn
+This is coming in a future release.
+[Described here](https://github.com/esp8266/Arduino/pull/5922)
+[Develo has a warning](https://github.com/esp8266/Arduino/pull/5922#issuecomment-481426889)
