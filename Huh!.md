@@ -6,6 +6,13 @@ This is going to be a collection of topics and hints at possible answers that I 
 
 [Also interesting GPIO-0 behavior during normal boot](https://zoetrope.io/tech-blog/esp8266-bootloader-modes-and-gpio-state-startup#gpio-state-on-startup)
 
+[Statement from an Xpressif person on GPIO-0 behavior](https://bbs.espressif.com/viewtopic.php?t=1485#p5027)
+
+>GPIO-0 outputs the clock frequency of the external crystal(e.g. 26MHz) by default, which cannot be modified.
+While you can modify the function of GPIO0 in your code, before the program starts to run, GPIO-0 will still output the clock frequency of the external crystal.
+>
+>RESET is level trigged and the hold time of low voltage needs to be at least 100us.
+
 To do list:
 * Look at ways to use the presence of 26MHz signal on GPIO-0.
 * Can we detect when the driving signal starts.
