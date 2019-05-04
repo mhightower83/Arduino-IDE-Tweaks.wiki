@@ -1,5 +1,14 @@
 # Things I Don't Completely Understand.
-This is going to be a collection of topics and hints at possible answers that I cannot find authoritative answers to. Or haven't looked long enough. Hints come from various sources such as issues postings, discussions etc.
+This is going to be a collection of topics and hints at possible answers that I cannot find authoritative answers to. Or haven't looked long enough. Hints come from various sources such as issues postings, discussions, etc.
+
+## Frequent reboots
+From time to time I read about stability problems that are resolved by adding pull-up resistors or stiffing existing resistor values or adding caps.
+* [One person's noise handling mod.](https://github.com/arendst/Sonoff-Tasmota/issues/4829#issuecomment-489259594)
+  * 100nF from the reset pin to the GND near the reset pin (WROOM).
+  * 10nF at the Reset switch (from reset to ground)
+  * 2.2KOhm at the backside from the reset via to the 3.3V via nearby.
+  * Short connections. No other wires.
+* One site also indicated that adding a pull-up resistor to the Rx Data pin resolved their problem, the presumption being that noise was generating spurious interrupts.
 
 ## Interesting Note on ESP8266 programming
 [ESP8266 contention during programming](http://hydraraptor.blogspot.com/2018/04/esp8266-contention-during-programming.html) Found this from this [posted issue](https://github.com/esp8266/Arduino/issues/2428)
