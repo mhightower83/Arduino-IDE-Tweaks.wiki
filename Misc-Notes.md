@@ -1,5 +1,26 @@
 # ESP8266 Board Summary
-[here](https://tttapa.github.io/ESP8266/Chap04%20-%20Microcontroller.html) TODO: Need to verify internal pull up and pull down options against Expressive documentation.
+[here](https://tttapa.github.io/ESP8266/Chap04%20-%20Microcontroller.html) TODO: Need to verify internal pull-up and pull-down options against Expressive documentation.
+
+# Atomic Operators on ESP8266
+It is unknown to me if the compiler for the ESP8266 implements `std::atomic`. Apparently, there are no [test-and-set instructions](https://github.com/esp8266/Arduino/pull/6039#issuecomment-490935483) on the ESP8266. So far it looks like memory exchanges, that need to be atomic. You will need to disable and restore interrupts around the sensitive area.
+* For multi-architecture Arduino platforms, [this repo looks good](https://github.com/wizard97/SimplyAtomic). He creates an ATOMIC() macro similar to the ATOMIC_BLOCK() that is available for Arduino AVRs.
+* In the Arduino ESP8266 core the `interrupts.h` file has two class-based options for doing this:
+  * `InterruptsLock` - Disables all interrupts through level 15.
+    ```
+    {
+         InterruptLock lock;
+         // Do sensitive stuff with interrupts locked out.
+    }
+    // Back to normal interrupt operations in background.
+    ```
+  * A macro `AutoInterruptLock(level)` that defines a class inline, then uses it to start the process.
+    ```
+    {
+         AutoInterruptLock(3);  // Allows interrupt levels above 3
+         // Do sensitive stuff with interrupts up to 3 locked out.
+    }
+    // Back to normal interrupt operations in background.
+    ```
 
 # *String* Class - Use Considerations
 "In Libraries String use is not recommended by inexperienced programmers."
