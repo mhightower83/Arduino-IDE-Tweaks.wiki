@@ -45,6 +45,10 @@ delay() and yield() are basically understood; however, there appear to be some f
 
 `delayMicroseconds(1000)` is not interchangeable with `delay(1)`. `delayMicroseconds()` does not call `yield()`; `delay()` will call `yield()`.[1](https://github.com/esp8266/Arduino/issues/2240)
 
+## How delay() works from Dave Sislakd
+Excellent and long writeup [here](https://github.com/esp8266/Arduino/pull/6107#issuecomment-493656391).
+<br>TODO: update as discussion continues.
+
 ## Need a better understanding of references to CONT vs. SYS
 [hint](https://github.com/esp8266/Arduino/pull/4622)
 
