@@ -10,7 +10,7 @@ From time to time I read about stability problems that are resolved by adding pu
   * Short connections. No other wires.
 * Some schematics show a 480 Ohm resistor between the Reset pin and the reset switch.
 * One site also indicated that adding a pull-up resistor to the Rx Data pin resolved their problem, the presumption being that noise was generating spurious interrupts.
-* GPIO-15 is another pin that deserves more scrutiny. Most module schematics I have looked at used a lightweight 12K pulldown resistor. When you consider that the built-in pull-up can be as low as 30K, which is active on powerup and reset, the resulting voltage on the pin is at or just above the minimum for a logic 0. This leaves no room for noise immunity. An exception was Adafruit's feather Huzzah schematic showed a 4.8KOhm pull-down, good job.
+* GPIO-15 is another pin that deserves more scrutiny. Most module schematics I have looked at used a lightweight 12K pulldown resistor. When you consider that the built-in pull-up can be [as low as 30K](https://bbs.espressif.com/viewtopic.php?t=1079#p4097), which is active on powerup and reset, the resulting voltage on the pin is at or just above the minimum for a logic 0. This leaves no room for noise immunity. An exception was Adafruit's feather Huzzah schematic showed a 4.8KOhm pull-down, good job.
 
 ## Interesting Note on ESP8266 programming
 [ESP8266 contention during programming](http://hydraraptor.blogspot.com/2018/04/esp8266-contention-during-programming.html) Found this from this [posted issue](https://github.com/esp8266/Arduino/issues/2428)
