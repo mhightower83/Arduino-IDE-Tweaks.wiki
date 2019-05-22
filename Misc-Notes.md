@@ -21,6 +21,16 @@ I tried to use an `std::atomic_exchange(&lock, 1)` function. The sketch compiles
     }
     // Back to normal interrupt operations in background.
     ```
+  * Something like this also seems to compile down nicely:
+    ```
+    int interlocked_exchange_int(volatile int *target, int value) {
+        uint32_t ps = xt_rsil(15);
+        int oldValue = *target;
+        *target = value;
+        xt_wsr_ps(ps);
+        return oldValue;
+    }
+    ```
 
 # *String* Class - Use Considerations
 "In Libraries String use is not recommended by inexperienced programmers."
