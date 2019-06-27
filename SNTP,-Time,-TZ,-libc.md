@@ -20,7 +20,7 @@ Due to the legacy nature of _libc_, the way the environment table works is less 
 
 To work around this I use the following function to handle processing a `tzset()` call. I set up a temporary environment table for `tzset()` to reference, then restore the old table pointer afterward. While `tzset()` does save a copy of the pointer to the environment variable, it parsed. It is only used to compare against a future `TZ` environment variable for change detection. In the _libc_ code the only places I see that call `tzset()` are: 1) `setenv()` will check to see if you are setting `TZ` and call `tzset()` and 2) When `strftime.c` is compiled for regression testing, a call to tzset() is made; however, compiled as a library function, no calls are made.
 > CAVEAT: To avoid confusion, if you use this function `setTimeTZ()`, then only use `setTimeTZ()` to update timezone information. Never call `tzset()` directly or call `setenv()` to set `TZ`. Also, a call to `tzset()` with out an environment variable `TZ` present, will reset timezone information back to GMT.
-```
+```C++
 #include <time.h>
 
 extern char **environ;
@@ -55,7 +55,7 @@ Also in the call to `configTime()`, use 0 for timezone and daylight options. Thi
   * Calls to `sntp_setserver()`, when built with `SNTP_SERVER_DNS` defined, will set to `NULL` the _NTP Server Name_ set by a previous call to `sntp_setservername()`. Note, this is how `dhcp_set_ntp_servers()` is clearing previously set _NTP Server Names_.
 ## Bash Script to Extact a List of TZ Values
 This simple script will write a csv file of TZ values, based on the information located at `/usr/share/zoneinfo/posix` on a Linux System.
-```
+```bash
 #!/bin/bash
 #
 #   Copyright 2018 M Hightower
