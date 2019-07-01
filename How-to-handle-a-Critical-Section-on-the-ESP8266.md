@@ -1,4 +1,4 @@
-### The issues to address
+### Critical Section Issues on the ESP8266
 
 I see three cases that need to be handled:
   * quickly set a value atomically
@@ -19,7 +19,8 @@ Currently, in the Arduino ESP8266 Core, I see ets_intr_lock/unlock used to handl
 
 IMHO [XTOS_SET_MIN_INTLEVEL/XTOS_RESTORE_INTLEVEL](https://github.com/espressif/ESP8266_RTOS_SDK/blob/735111069bab94866b6ee3566144007a91c217f6/components/esp8266/include/xtensa/xtruntime.h#L55-L93) is a superior choice. It keeps or uses the higher INTLEVEL on entry and allows for restoring the original INTLEVEL on exit.
 
-### I like XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL for Critical Code Blocks
+### XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL
+At this time I like using macros XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL for critical code blocks.
 The following is an adaptation of XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL from [xtruntime.h](https://github.com/espressif/ESP8266_RTOS_SDK/blob/735111069bab94866b6ee3566144007a91c217f6/components/esp8266/include/xtensa/xtruntime.h#L55-L93). I don't think this clipping qualifies as a "... substantial portions of the Software", but just in case [this links to Xtensa's copyright/license](https://github.com/espressif/ESP8266_RTOS_SDK/blob/735111069bab94866b6ee3566144007a91c217f6/components/esp8266/include/xtensa/xtruntime.h#L1-L24).
 
 ```cpp
