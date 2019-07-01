@@ -1,3 +1,5 @@
+# Calls made to malloc/free will enable interrupts on return
+
 ### Basic Infos
 
 - [X] This issue complies with the [issue POLICY doc](https://github.com/esp8266/Arduino/blob/master/POLICY.md).
