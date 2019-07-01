@@ -1,8 +1,8 @@
 ### The issues to address
 
-I see two cases that need to be handled:
+I see three cases that need to be handled:
   * quickly set a value atomically
-  * run a block of code atomicly
+  * run a block of code atomically
   * bit-banging applications
 
 The ESP8266 does not have any atomic instructions. Thus interrupts must be turned off then back on to protect an operation. The ESP8266 has multiple level interrupts. While there are levels 0 to 15 for the Xtensa architecture, the ESP8266 supposedly only goes up to 3. However, people that do bit-banging code, have reported the need to use level 15 to resolve some latency issues. I have not found any information as to what is operating at level 15.
@@ -20,7 +20,7 @@ Currently, in the Arduino ESP8266 Core, I see ets_intr_lock/unlock used to handl
 IMHO [XTOS_SET_MIN_INTLEVEL/XTOS_RESTORE_INTLEVEL](https://github.com/espressif/ESP8266_RTOS_SDK/blob/735111069bab94866b6ee3566144007a91c217f6/components/esp8266/include/xtensa/xtruntime.h#L55-L93) is a superior choice. It keeps or uses the higher INTLEVEL on entry and allows for restoring the original INTLEVEL on exit.
 
 ### I like XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL for Critical Code Blocks
-The following is an adaptation of XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL from [xtruntime.h](https://github.com/espressif/ESP8266_RTOS_SDK/blob/735111069bab94866b6ee3566144007a91c217f6/components/esp8266/include/xtensa/xtruntime.h#L55-L93). I don't think this clipping qualifies as a "... substantial portions of the Software", but just in case [this links to xtensa's copyright/license](https://github.com/espressif/ESP8266_RTOS_SDK/blob/735111069bab94866b6ee3566144007a91c217f6/components/esp8266/include/xtensa/xtruntime.h#L1-L24).
+The following is an adaptation of XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL from [xtruntime.h](https://github.com/espressif/ESP8266_RTOS_SDK/blob/735111069bab94866b6ee3566144007a91c217f6/components/esp8266/include/xtensa/xtruntime.h#L55-L93). I don't think this clipping qualifies as a "... substantial portions of the Software", but just in case [this links to Xtensa's copyright/license](https://github.com/espressif/ESP8266_RTOS_SDK/blob/735111069bab94866b6ee3566144007a91c217f6/components/esp8266/include/xtensa/xtruntime.h#L1-L24).
 
 ```cpp
 /*
