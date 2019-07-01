@@ -1,5 +1,3 @@
-# Calls made to malloc/free will enable interrupts on return
-
 ### Basic Infos
 
 - [X] This issue complies with the [issue POLICY doc](https://github.com/esp8266/Arduino/blob/master/POLICY.md).
@@ -160,7 +158,11 @@ The comments in the code indicate that the locking macros must be allowed to nes
 
 https://github.com/esp8266/Arduino/blob/5a47cab77d396afeb842c9161327f9f4dca7c833/cores/esp8266/umm_malloc/umm_malloc_cfg.h#L103-L114
 
-A side benefit from the broken nesting is that in one section of `_umm_realloc()` it had interrupts enabled before a `memcpy()` was called. Curiously this looks like it was safe. All variables referenced at this point were on the stack. I say benefit in the sense that a large block of data could be copied without exceeding the 10us max time for interrupts off.
+I have explored using `XTOS_SET_MIN_INTLEVEL` and `XTOS_RESTORE_INTLEVEL` from 
+`ESP8266_RTOS_SDK/components/esp8266/include/xtensa/xtruntime.h` for the  UMM_CRITICAL_ macros. It seems to work well.  And there are comments in `xtruntime.h` about how it works, something I could never find for `ets_intr_lock()`.  I like that you can specify an `INTLEVEL` to `XTOS_SET_MIN_INTLEVEL` and if the current level is higher it will keep it, instead of demoting it as `ets_intr_lock` did.
+
+
+>An interesting side benefit from the broken nesting with the `ets_intr_lock` was that in one section of `_umm_realloc()` , after a `_umm_malloc()` call, interrupts were enabled before `memcpy()` was called. Curiously this looks like it was safe. All variables referenced at this point were on the stack. I say benefit in the sense that a large block of data could be copied without exceeding the 10us max time for interrupts off.
 https://github.com/esp8266/Arduino/blob/5a47cab77d396afeb842c9161327f9f4dca7c833/cores/esp8266/umm_malloc/umm_malloc.cpp#L1641-L1654
 
-I explored the idea of lightly refactoring `_umm_realloc()` to support locks off during copy to reduce the over 10us burdon. Of course, when called from an IRQ routine it has no effect, interrupts are off for the whole process. It seems to be working; however, I may not have a sketch that is demanding enough.
+>I have explored the idea of lightly refactoring `_umm_realloc()` to support locks off during copy to reduce the over 10us burdon. Of course, when called from an IRQ routine it has no effect, interrupts are off for the whole process. It seems to be working; however, I may not have a sketch that is demanding enough.
