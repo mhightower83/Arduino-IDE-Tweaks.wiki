@@ -85,3 +85,8 @@ The following is an adaptation of XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVE
 While I like XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL, do we need the extra overhead? Is it necessary?
 
 For atomic operations that do not involve critical waveform timing (bit-banging), is (isn't?) simply setting INTLEVEL to 3 and restoring the previous INTLEVEL, when done, enough?
+
+Maybe it would be best to use a macro to define INTLEVEL:
+```cpp
+#define DEFAULT_LOCK_INTLEVEL 3
+```
