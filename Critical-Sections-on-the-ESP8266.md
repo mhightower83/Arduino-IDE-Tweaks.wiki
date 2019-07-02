@@ -84,4 +84,4 @@ The following is an adaptation of XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVE
 ### Conclusion
 While I like XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL, do we need the extra overhead?
 
-For atomic operations that do not involve critical waveform timing (bit-banging), is simply setting INTLEVEL to 3 and restoring the previous INTLEVEL, when done, enough?
+For atomic operations that do not involve critical waveform timing (bit-banging), is (isn't?) simply setting INTLEVEL to 3 and restoring the previous INTLEVEL, when done, enough?
