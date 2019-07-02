@@ -1,4 +1,4 @@
-### DRAFT - Still editing
+### DRAFT - Still editing and Organizing thoughts
 
 ### Critical Section Issues on the ESP8266
 I think of a _critical section_ as a section of code that needs to be protected from some asynchronous event that would cause the code to be reentered or some element that the _critical section_ code is already working with is accessed or modified, where such access would result in incorrect behavior. Common examples are updating a link list, maintaining a shared counter between foreground and IRQ handler, etc.
@@ -8,17 +8,32 @@ I see three cases that need to be handled:
   * run a block of code atomically
   * bit-banging applications
 
-The ESP8266 does not have any atomic instructions. Thus interrupts must be turned off then back on to protect an operation. The ESP8266 has multiple interrupt levels. While there are levels 0 to 15 for the Xtensa architecture, the ESP8266 supposedly only uses up to 2. Thus, a level of 3 would turn off all interrupts. However, people that do bit-banging code, have reported the need to use level 15 to resolve some latency issues. I have not found any information as to what is operating above level 2. (TODO: What INTLEVEL does NMI operate at? Can it be blocked and at what level?)
+The ESP8266 does not have any atomic instructions. Thus interrupts must be turned off then back on to protect an operation. The ESP8266 has multiple interrupt levels. While there are levels 0 to 15 for the Xtensa architecture, the ESP8266 supposedly only uses up to 2. Thus, a level of 3 would turn off all interrupts. However, people that do bit-banging code, have reported the need to use level 15 to resolve some latency issues. I have not found any information as to what is operating above level 2. (TODO: What INTLEVEL does NMI operate at? Can it be blocked and at what level? Recheck inclusive vs exclusive range of INTLEVEL statement I made.)
 
 My thinking at this time is to generally leave blocking up to 15 for bit-banging applications. Do INTLEVEL 3 for the general block of code protection. I'm undecided for quick setting of a variable, maybe do INTLEVEL 3. My general thinking at the moment is that anything operating outside the documented range has the burden of being cautious. They are effectively invisible and need to tread lightly. They must not call on any library that could be protecting itself with an INTLEVEL of 3.
 
 One additional note, because of the need to let the WiFi code run so as not to drop packets, interrupts off should be limited to no more than 10us.
 
-### Don't use ets_intr_lock/unlock
+### ets_intr_lock/unlock - Is it Safe?
 
-These functions are not documented. They are used in an example in the NONOS SDK without explanation. By their name you would think they were the correct choice for handling a _critical section_; however, they do not do what you think they might. The main problem here is that ets_intr_unlock does not restore the previous state of INTLEVEL. It does a `rsil a2, 0` setting INTLEVEL to 0, effectively interrupts enable. This also makes it useless for the nested lock case.
+These functions are not documented beyond their prototype in [`ets_sys.h`](https://github.com/espressif/ESP8266_NONOS_SDK/blob/b2db392901bb54730b35947825a5f3f15e80eeb5/include/ets_sys.h#L65-L66). They are used in an example in the NONOS SDK without explanation. By their name you would think they were the correct choice for handling a _critical section_; however, they do not do what you think they might. The main problem here is that ets_intr_unlock does not restore the previous state of INTLEVEL. It does a `rsil a2, 0` setting INTLEVEL to 0, effectively interrupts enable. This also makes it useless for the nested lock case.
 
-Currently, in the Arduino ESP8266 Core, I see ets_intr_lock/unlock used to handle critical sections in the _umm_malloc_ and the _lwIP stack_. In the case of _umm_malloc_ when `malloc`, `free`, `calloc`, or `realloc` are called with interrupts off, interrupts are already back on when the function returns.
+This is the ROM disassembly code for `ets_intr_lock` and `ets_intr_unlock`:
+```
+40000f74 <ets_intr_lock>:
+40000f74:	206300        	rsil	a2, 3
+40000f77:	31feff		l32r	a3, 40000f70	; ( 3fffdcc0 )
+40000f7a:	2903      	s32i.n	a2, a3, 0	; save prior level
+40000f7c:	0df0      	ret.n
+40000f7e:	0000
+
+40000f80 <ets_intr_unlock>:
+40000f80:	206000        	rsil	a2, 0
+40000f83:	0df0      	ret.n
+```
+Note, the saving of prior level and then it is never used. After some time a hypothetical use occurred to me: A function that is called from the foreground or an interrupt handler could use that value to make a decision on whether to do a `memcpy` that could take over 10us. When called from the foreground, interrupts could be safely turned back _on_ for the transfer. When called from an interrupt handler, a flag could be set to indicate that processing had been deferred. Possibilities like this and the lack of documentation on the proper use causes me some concern that by using it, some conflicted behavior could be created.  
+
+Currently, in the Arduino ESP8266 Core, I see ets_intr_lock/unlock used to handle critical sections in the _umm_malloc_ and the _lwIP stack_. In the case of _umm_malloc_ when `malloc`, `free`, `calloc`, or `realloc` are called with interrupts off, interrupts are already back on when the function returns. That is probably not a good thing when called from an interrupt handler. There are also macros that define os_intr_lock/unlock to ets_intr_lock/unlock.
 
 IMHO [XTOS_SET_MIN_INTLEVEL/XTOS_RESTORE_INTLEVEL](https://github.com/espressif/ESP8266_RTOS_SDK/blob/735111069bab94866b6ee3566144007a91c217f6/components/esp8266/include/xtensa/xtruntime.h#L55-L93) is a superior choice. It keeps or uses the higher INTLEVEL on entry and allows for restoring the original INTLEVEL on exit.
 
@@ -66,3 +81,7 @@ The following is an adaptation of XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVE
             : : "a" (__tmp) : "memory" ); \
     } while(false)
 ```
+### Conclusion
+While I like XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL, do we need the extra overhead?
+
+For atomic operations that do not involve critical waveform timing (bit-banging), is simply setting INTLEVEL to 3 and restoring the previous INTLEVEL, when done, enough?
