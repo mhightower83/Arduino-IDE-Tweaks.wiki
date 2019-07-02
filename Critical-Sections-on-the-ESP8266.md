@@ -1,3 +1,5 @@
+### DRAFT - Still editing
+
 ### Critical Section Issues on the ESP8266
 
 I see three cases that need to be handled:
@@ -5,9 +7,9 @@ I see three cases that need to be handled:
   * run a block of code atomically
   * bit-banging applications
 
-The ESP8266 does not have any atomic instructions. Thus interrupts must be turned off then back on to protect an operation. The ESP8266 has multiple level interrupts. While there are levels 0 to 15 for the Xtensa architecture, the ESP8266 supposedly only goes up to 3. However, people that do bit-banging code, have reported the need to use level 15 to resolve some latency issues. I have not found any information as to what is operating at level 15.
+The ESP8266 does not have any atomic instructions. Thus interrupts must be turned off then back on to protect an operation. The ESP8266 has multiple interrupt levels. While there are levels 0 to 15 for the Xtensa architecture, the ESP8266 supposedly only uses up to 2. Thus, a level of 3 would turn off all interrupts. However, people that do bit-banging code, have reported the need to use level 15 to resolve some latency issues. I have not found any information as to what is operating above level 2. (TODO: What INTLEVEL does NMI operate at? Can it be blocked and at what level?)
 
-My thinking at this time is to generally leave blocking up to 15 for bit-banging applications. Do INTLEVEL 3 for the general block of code protection. However, considering the number of extra instructions it takes to conditionally raise the INTLEVEL, maybe do INTLEVEL 15 for the quick setting of a variable. 
+My thinking at this time is to generally leave blocking up to 15 for bit-banging applications. Do INTLEVEL 3 for the general block of code protection. I'm undecided for quick setting of a variable, maybe do INTLEVEL 3. My general thinking at the moment is that anything operating outside the documented range has the burden of being cautious. They are effectively invisible and need to tread lightly. They must not call on any library that could be protecting itself with an INTLEVEL of 3.
 
 One additional note, because of the need to let the WiFi code run so as not to drop packets, interrupts off should be limited to no more than 10us.
 
@@ -20,7 +22,7 @@ Currently, in the Arduino ESP8266 Core, I see ets_intr_lock/unlock used to handl
 IMHO [XTOS_SET_MIN_INTLEVEL/XTOS_RESTORE_INTLEVEL](https://github.com/espressif/ESP8266_RTOS_SDK/blob/735111069bab94866b6ee3566144007a91c217f6/components/esp8266/include/xtensa/xtruntime.h#L55-L93) is a superior choice. It keeps or uses the higher INTLEVEL on entry and allows for restoring the original INTLEVEL on exit.
 
 ### XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL
-At this time I like using macros XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL for critical code blocks.
+I like the macros XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL for critical code blocks.
 The following is an adaptation of XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL from [xtruntime.h](https://github.com/espressif/ESP8266_RTOS_SDK/blob/735111069bab94866b6ee3566144007a91c217f6/components/esp8266/include/xtensa/xtruntime.h#L55-L93). I don't think this clipping qualifies as a "... substantial portions of the Software", but just in case [this links to Xtensa's copyright/license](https://github.com/espressif/ESP8266_RTOS_SDK/blob/735111069bab94866b6ee3566144007a91c217f6/components/esp8266/include/xtensa/xtruntime.h#L1-L24).
 
 ```cpp
