@@ -88,7 +88,7 @@ For atomic operations that do not involve critical waveform timing (bit-banging)
 
 Maybe it would be best to use a macro to define INTLEVEL:
 ```cpp
-#ifndef DEFAULT_CRITICAL_INTLEVEL
-#define DEFAULT_CRITICAL_INTLEVEL 3
+#ifndef DEFAULT_CRITICAL_SECTION_INTLEVEL
+#define DEFAULT_CRITICAL_SECTION_INTLEVEL 3
 #endif
 ```
