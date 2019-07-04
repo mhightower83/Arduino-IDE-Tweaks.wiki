@@ -8,9 +8,8 @@ I see three cases that need to be handled:
   * run a block of code atomically
   * bit-banging applications
 
-The ESP8266 does not have any atomic instructions. Thus interrupts must be turned off then back on to protect an operation. The ESP8266 has multiple interrupt levels. While there are levels 0 to 15 for the Xtensa architecture, the ESP8266 supposedly only uses up to 2. Thus, a level of 3 would turn off all interrupts. However, people that do bit-banging code, have reported the need to use level 15 to resolve some latency issues. I have not found any information as to what is operating above level 2. (TODO: What INTLEVEL does NMI operate at? Can it be blocked and at what level? Recheck inclusive vs exclusive range of INTLEVEL statement I made.)
-
-Based on [Makuna's comments](https://github.com/esp8266/Arduino/issues/2218#issuecomment-230206085), I think INTLEVEL of 15 should be limited to bit-banging applications. Do INTLEVEL 3 for the general block of code protection. I'm undecided for quick setting of a variable, maybe do INTLEVEL 3. My thinking at the moment is that any interrupt at an INTLEVEL outside the documented range has the burden of being extra cautious. They are effectively invisible and need to tread lightly. They must not call on any library that could be protecting itself with an INTLEVEL of 3.
+The ESP8266 does not have any atomic instructions. Thus interrupts must be turned off then back on to protect an operation. The ESP8266 has multiple interrupt levels. While there are levels 0 to 15 for the Xtensa architecture, the ESP8266 supposedly only uses up to 2. INTLEVEL 1 hardware interrupts, INTLEVEL 2 debug, INTLEVEL 3 NMI?. Thus, a level of 3 would turn off all normal interrupts. However, people that do bit-banging code, have reported the need to use level 15 to resolve some latency issues. I assume the NMI interrupt is what was causing problem; however, if that were the case, I would have thought they would have said so. 
+Based on [Makuna's comments](https://github.com/esp8266/Arduino/issues/2218#issuecomment-230206085), I think INTLEVEL of 15 should be limited to bit-banging applications. Do INTLEVEL 3 for the general block of code protection. For the quick setting of a variable, maybe do INTLEVEL 15 is the safest choice. My thinking at the moment is we have no atomic instructions and INTLEVEL 15 works for bit-banging. This is the closest thing we have to being able to perform an atomic operation. It would give the most protection for doing quick exchange, increment, or flag set. 
 
 One additional note, because of the need to let the WiFi code run so as not to drop packets, interrupts off should be limited to no more than 10us.
 
@@ -84,7 +83,9 @@ The following is an adaptation of XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVE
 ### Conclusion?
 While I like XTOS_SET_MIN_INTLEVEL and XTOS_RESTORE_INTLEVEL, do we need the extra overhead? Is it necessary?
 
-For atomic operations that do not involve critical waveform timing (bit-banging), is (isn't?) simply setting INTLEVEL to 3 and restoring the previous INTLEVEL, when done, enough?
+~For atomic operations that do not involve critical waveform timing (bit-banging), is (isn't?) simply setting INTLEVEL to 3 and restoring the previous INTLEVEL, when done, enough?~
+
+For atomic operations on one or two variables use INTLEVEL 15 and get out. If you are doing PWM using NMI, you might think about using INTLEVEL 3 instead and be sure the NMI code does nothing that could corrupt your atomic variables.
 
 Maybe it would be best to use a macro to define INTLEVEL:
 ```cpp
