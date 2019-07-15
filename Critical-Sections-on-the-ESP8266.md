@@ -1,5 +1,7 @@
 ### DRAFT - Still editing and Organizing thoughts
 
+TODO: Add info about memory fences
+
 ### Critical Section Issues on the ESP8266
 I think of a _critical section_ as a section of code that needs to be protected from some asynchronous event that would cause the code to be reentered or some element that the _critical section_ code is already working with is accessed or modified, where such access would result in incorrect behavior. Common examples are updating a link list, maintaining a shared counter between foreground and IRQ handler, etc.
 
