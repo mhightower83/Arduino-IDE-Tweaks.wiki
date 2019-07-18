@@ -1,9 +1,23 @@
 So far I have found this issue often defined in abstract terms with weak examples.
 
+So far it appears a memory fence will result in the compiler not referencing registers set to memory values gathered before the fence. These value will be reloaded.  
+
 Initial References:
 https://people.cs.pitt.edu/~xianeizhang/notes/cpp11_mem.html
 https://github.com/esp8266/Arduino/issues/615 - more to do with IRQs enable/disable
 
+Simple test
+```cpp
+int just4Fun(int *a, int *b) {
+  uint32_t old_ps;
+  int result = *a;
+  old_ps = xt_rsil(15);
+  *b = *a;
+  xt_wsr_ps(old_ps);
+  return result;
+}
+```
+Compiled to Xtensa assembly with optimization -Os
 ```S
 _Z8just4FunPiS_:
         addi    sp, sp, -48      // sp = sp - 48;           // Reserve space on stack for variables
@@ -15,19 +29,25 @@ _Z8just4FunPiS_:
         l32i.n  a2, a2, 0        // a2 = *(int*)a2;         // effectivly a2 = *a;
         s32i.n  a2, a15, 0       // *(int*)a15 = a2;        // Save a2 (result) to stack
 
-        rsil a2,15               // a2 = ps;
+#   old_ps = xt_rsil(15);
+        rsil    a2, 15           // a2 = ps;
                                  // ps.intlevel = 15;       // Disable interrupts
         s32i.n  a2, a15, 4       // *((int*)&a15[4]) = a2;  // Save previous intlevel in ps
         l32i.n  a2, a15, 4       // a2 = *((int*)&a15[4]);  // Load previous ps into a2
-        s32i.n  a2, a15, 8       // *((int*)&a15[8]) = a2;  // Save register PS to stack again new location
+        s32i.n  a2, a15, 8       // *((int*)&a15[8]) = a2;  // Save register PS to stack again in new location
 
-        l32i.n  a2, a15, 16      // get saved pointer "a" from stack
-        l32i.n  a3, a2, 0        // load value pointed at by a2 into a3
-        l32i.n  a2, a15, 20      // get saved pointer "b" from stack
-        s32i.n  a3, a2, 0        // save value in a3 (*a) to memory pointed to by a2 (*b) +0
-        l32i.n  a2, a15, 8       // Get back PS to restore INTLEVEL
+#   *b = *a;
+        l32i.n  a2, a15, 16      // a2 = *((int*)&a15[16]);  // get pointer "a" (arg1) from stack
+        l32i.n  a3, a2, 0        // a3 = *(int*)a2;          // load value pointed to by "a"
+        l32i.n  a2, a15, 20      // a2 = *((int*)&a15[20]);  // get pointer "b" (arg2) from stack
+        s32i.n  a3, a2, 0        // *(int*)a2 = a3;          // save value to memory pointed to by a2 (*b) +0
 
-        wsr a2,ps; isync
+#   xt_wsr_ps(old_ps);
+        l32i.n  a2, a15, 8       // a2 = *((int*)&a15[8]);   // Get back PS to restore INTLEVEL
+        wsr     a2, ps
+        isync
+
+#   return result;
         l32i.n  a2, a15, 0
         mov.n   sp, a15
         l32i.n  a15, sp, 44
