@@ -17,7 +17,7 @@ int just4Fun(int *a, int *b) {
   return result;
 }
 ```
-Compiled to Xtensa assembly with optimization -Os
+Compiled to Xtensa assembly with optimization -O0
 ```S
 _Z8just4FunPiS_:
         addi    sp, sp, -48      // sp = sp - 48;           // Reserve space on stack for variables
