@@ -1,4 +1,5 @@
-So far I have found this issue often defined in abstract terms with weak examples.
+# Memory Fences
+Keywords such as Memory Fences, Memory Barriers, membar, _Compiler Barriers_ are often used. So far I have found this issue often defined in abstract terms with weak examples. It gets even more complicated when reading a fully detailed description which encompasses the prefetching, out of order execution, caching, ... Multiprocessor realm. The writeup [LINUX KERNEL MEMORY BARRIERS](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/memory-barriers.txt?id=HEAD) appears to be a comprehensive discussion for that, TL;DR. However, my area of interest here is the single-threaded single core with possible interrupts scenario. I think [_compiler barriers_](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/memory-barriers.txt?id=HEAD#n1518) explicitly describes what I am looking for. 
 
 So far it appears a memory fence will result in the compiler not referencing registers set to memory values gathered before the fence. These value will be reloaded.  
 
@@ -6,7 +7,7 @@ Initial References:
 https://people.cs.pitt.edu/~xianeizhang/notes/cpp11_mem.html
 https://github.com/esp8266/Arduino/issues/615 - more to do with IRQs enable/disable
 
-Simple test
+### Simple test
 ```cpp
 int just4Fun(int *a, int *b) {
   uint32_t old_ps;
@@ -17,7 +18,7 @@ int just4Fun(int *a, int *b) {
   return result;
 }
 ```
-Compiled to Xtensa assembly with optimization -O0
+### Compiled to Xtensa assembly with no optimization, -O0
 ```S
 _Z8just4FunPiS_:
         addi    sp, sp, -48      // sp = sp - 48;           // Reserve space on stack for variables
