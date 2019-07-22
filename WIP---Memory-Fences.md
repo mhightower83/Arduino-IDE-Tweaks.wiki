@@ -10,7 +10,7 @@ Another important topic to understand well: [Implications of pure and constant f
 So far it appears a memory fence will result in the compiler not referencing registers set to memory values gathered before the fence. These value will be reloaded.
 
 **Compiler Memory Barriers:**
-* function calls that are not: _inline_, _pure_ or _const_ are natural barriers
+* function calls are natural barriers provided they are not: _inline_, _pure_ or _const_ 
 * `asm volatile(:::"memory")`
 
 Initial References:
