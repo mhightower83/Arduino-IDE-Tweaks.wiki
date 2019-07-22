@@ -3,6 +3,8 @@ Keywords such as Memory Fences, Memory Barriers, membar, _Compiler Barriers_ are
 
 ...blah...blah...blah...
 
+If you read nothing else, this one is very much worth the time to read! [Memory Ordering at Compile Time](https://preshing.com/20120625/memory-ordering-at-compile-time/).
+
 So far it appears a memory fence will result in the compiler not referencing registers set to memory values gathered before the fence. These value will be reloaded.  
 
 Initial References:
