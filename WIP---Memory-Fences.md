@@ -5,7 +5,13 @@ Keywords such as Memory Fences, Memory Barriers, membar, _Compiler Barriers_ are
 
 If you read nothing else, this one is very much worth the time! [Memory Ordering at Compile Time](https://preshing.com/20120625/memory-ordering-at-compile-time/).
 
-So far it appears a memory fence will result in the compiler not referencing registers set to memory values gathered before the fence. These value will be reloaded.  
+Another important topic to understand well: [Implications of pure and constant functions](https://lwn.net/Articles/285332/)
+
+So far it appears a memory fence will result in the compiler not referencing registers set to memory values gathered before the fence. These value will be reloaded.
+
+**Compiler Memory Barriers:**
+* function calls that are not: _inline_, _pure_ or _const_ are natural barriers
+* `asm volatile(:::"memory")`
 
 Initial References:
 https://people.cs.pitt.edu/~xianeizhang/notes/cpp11_mem.html
