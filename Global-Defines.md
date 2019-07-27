@@ -1,6 +1,9 @@
-# Sketch Specific Build Properties
+# Everything is always changing on the web and breaking.
+**Dependencies no longer work with current _Arduino ESP8266 core_ and _Arduino IDE_ :( You will have to restart the Arduino IDE to get a reliable build after changing `globals.h`**.
 
-# Note, This an advanced user topic
+
+
+# Sketch Specific Build Properties
 Editorial Note: While I think the setup and use of this, is easy and straightforward.
 I may be wrong. If you are new to programming and just getting started with Arduino, I think it is unlikely, that you will need this.
 At least not yet. :) On the other hand, if you managed to
