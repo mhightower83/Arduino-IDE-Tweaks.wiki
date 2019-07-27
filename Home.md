@@ -1,4 +1,6 @@
-# Arduino IDE and ESP8266 - tweaks and more
+# Moved to [Arduino-ESP8266-misc/wiki](https://github.com/mhightower83/Arduino-ESP8266-misc/wiki)
+
+#### Arduino IDE and ESP8266 - tweaks and more
 
 Some ESP8266 centric tweaks for the Arduino IDE setup, that I find useful. These methods in principle should have applications with other 3rd Party Board Manager selections.
 
@@ -8,7 +10,7 @@ Adds ESPurna as a board type with multiple board models. This gives a little mor
 
 Generate MAP or MAP Summary information of your build. In particular get the size of section `.text` (iram) - [ELF map](https://github.com/mhightower83/Arduino-IDE-Tweaks/wiki/ELF-map)
 
-# Links to Some Useful Information
+#### Links to Some Useful Information
 [Arduino Build](https://github.com/arduino/arduino/wiki/build-process) - describes the Arduino build process
 
 [Arduino IDE 1.5 3rd party Hardware specification](https://github.com/arduino/Arduino/wiki/Arduino-IDE-1.5-3rd-party-Hardware-specification) - descibes how to extend the Arduino build process. Defines the elements you can use in `board.local.txt` and `platform.local.txt`.
